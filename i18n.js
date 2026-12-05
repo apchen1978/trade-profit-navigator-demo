@@ -19,7 +19,7 @@ export const ZH = {
   "DEMO / LOCAL ONLY": "示範資料 / 僅在本機運算",
   "VALUE CAPTURE DECISION TOOL": "價值擷取決策工具",
   "Where can this trade business capture more value?": "這門貿易生意，哪裡還能多留住一點價值？",
-  "Compare the next commercial lever by economics, cash exposure, risk and evidence, before committing more resources.": "在投入更多資源之前，用經濟效益、現金壓力、風險與證據，比較下一個商業槓桿。",
+  "Margin isn't one number: unpack the costs, then test the term that moves it most.": "利潤不是一個數字：拆開成本，再測最有影響的條件。",
   "Not a margin score.": "這不是毛利分數。",
   "Mathematical opportunity is separated from commercial feasibility. UNKNOWN stays UNKNOWN.": "數學上的機會，與商業上做不做得到，是分開的。UNKNOWN 就保持 UNKNOWN。",
   "Decision flow": "決策流程",
