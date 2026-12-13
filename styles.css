@@ -68,3 +68,15 @@
 .shell{padding-bottom:42px}
 @media(max-width:640px){.live-strip{display:flex;flex-direction:column;align-items:stretch;padding:14px 16px}.live-strip .live-main{display:block;font-size:15px;line-height:1.3}.live-strip .live-main small{display:block;margin:0 0 2px}.live-strip .live-flag{display:block;margin-top:2px}.shell{padding-bottom:42px}}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+/* Value chain card: keep all 4 nodes inside the card without clipping or overflow */
+.chain-panel{container-type:inline-size}
+.chain{align-items:stretch;overflow:visible}
+.chain-node{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:10px 4px;overflow-wrap:break-word}
+.chain-node b{font-size:clamp(19px,6.2cqi,24px);line-height:1.15;margin-bottom:3px;overflow-wrap:anywhere}
+.chain-node span,.chain-node small{line-height:1.3;overflow-wrap:break-word}
+.chain-line{flex:0 0 6px;align-self:center}
+@container (max-width:360px){
+  .chain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+  .chain-node{padding:11px 8px}
+  .chain-line{display:none}
+}
