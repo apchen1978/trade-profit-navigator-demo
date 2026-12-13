@@ -19,7 +19,29 @@
     </nav>
     <main class="shell">
       <header class="topbar"><div><span class="eyebrow">PAUL'S TRADECRAFT · PROTOTYPE</span><h1>Trade Profit Navigator</h1></div><span class="status">DEMO / LOCAL ONLY</span><button class="lang-switch" id="lang-switch" type="button"></button></header>
-      <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>Where can this trade business capture more value?</h2><p>Compare the next commercial lever by economics, cash exposure, risk and evidence, before committing more resources.</p></div><div class="boundary"><strong>Not a margin score.</strong><span>Mathematical opportunity is separated from commercial feasibility. UNKNOWN stays UNKNOWN.</span></div></section>
+      <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>The quote shows a 25% margin—does it actually hold?</h2><p>Before committing, separate paper margin from real take-home: test freight, funding cost, import duty, and a buyer discount side by side.</p></div><div class="boundary"><strong>Not a margin score.</strong><span>Mathematical opportunity is separated from commercial feasibility. UNKNOWN stays UNKNOWN.</span></div></section>
+      <section class="reality-strip panel" id="reality-strip" aria-label="Reality check" hidden>
+        <div class="reality-compare">
+          <div class="reality-card reality-paper">
+            <span class="eyebrow">ON PAPER QUOTE</span>
+            <strong id="reality-paper-main">USD 36,000 planning margin (25%)</strong>
+            <p id="reality-paper-sub">Planning price less known goods and trade costs—before payment delay, discount pressure, or tax shift.</p>
+          </div>
+          <div class="reality-card reality-net" id="reality-net-card">
+            <span class="eyebrow">AFTER TERMS + RISK STRESS</span>
+            <strong id="reality-net-main">—</strong>
+            <p id="reality-net-sub">Click a real trade concession below to see take-home margin and cash tied up move live.</p>
+          </div>
+        </div>
+        <div class="preset-bar" role="group" aria-label="Quick trade stress tests">
+          <span class="preset-label">Test a trade reality:</span>
+          <button type="button" class="preset-btn is-active" data-preset="rfp90">Baseline: 90d OA (RFP)</button>
+          <button type="button" class="preset-btn" data-preset="staged">Propose 30 / 40 / 30 staged</button>
+          <button type="button" class="preset-btn" data-preset="lc">Try L/C at sight</button>
+          <button type="button" class="preset-btn" data-preset="disc5">Buyer asks 5% off</button>
+          <button type="button" class="preset-btn" data-preset="ddp">Seller absorbs 5% duty</button>
+        </div>
+      </section>
       <nav class="flow" aria-label="Decision flow"><span>01 Trade case</span><i>→</i><span>02 Value chain</span><i>→</i><span>03 Profit levers</span><i>→</i><span>04 Landed economics</span><i>→</i><span>05 Decision</span></nav>
       <section class="workspace">
         <article class="panel case-panel"><div class="panel-kicker">01 · TRADE CASE</div><h3 id="case-title">Running shoe</h3><span id="case-label" class="tag">DEMO USD BASELINE / NOT VERIFIED</span><dl class="facts"><div><dt>Market</dt><dd id="case-market">Southeast Asia → international retail</dd></div><div><dt>Quantity</dt><dd><input id="quantity" type="number" aria-label="Quantity" inputmode="decimal" value="1000" min="1" /> <span id="unit-label">pairs</span></dd></div><div><dt id="purchase-label">Purchase price</dt><dd><input id="purchase" type="number" aria-label="Purchase price or goods cost" inputmode="decimal" value="18" min="0" /> <span id="purchase-unit">USD / pair</span></dd></div><div><dt id="selling-label">Channel price</dt><dd><input id="selling" type="number" aria-label="Selling or reference price" inputmode="decimal" value="110" min="0" /> <span id="selling-unit">USD / pair</span></dd></div><div id="extra-cost-row" hidden><dt id="extra-cost-label">Known trade + project cost</dt><dd><input id="extra-cost" type="number" aria-label="Known trade and project cost" inputmode="decimal" min="0" step="0.1" /> <span id="extra-cost-unit"></span></dd></div><div><dt>MOQ</dt><dd><input id="moq" type="number" aria-label="Minimum order quantity" inputmode="decimal" value="1000" min="1" /> <span id="moq-unit">pairs</span></dd></div><div><dt>Payment</dt><dd><span id="payment-terms">30% deposit / balance before shipment</span><small id="payment-note" class="field-note">Context only · not included in v0.1 calculations</small></dd></div></dl><p id="case-notice" class="connected-note" role="status" hidden></p><p id="connected-note" class="connected-note" hidden></p><div class="unknown-box"><strong>UNKNOWN</strong><span id="unknown-list">Freight, duties, warehousing, returns and achievable channel price.</span></div></article>
@@ -170,14 +192,51 @@
         };
       }
 
+      function updateRealityStrip(parsed, base, terms) {
+        const strip = $('reality-strip');
+        if (!strip) return;
+        strip.hidden = !activeCase.landed;
+        if (!activeCase.landed) return;
+        const unit = tr(activeCase.unit);
+        const rawMargin = Number.isFinite(parsed.selling) && Number.isFinite(parsed.purchase) && Number.isFinite(parsed.quantity)
+          ? (parsed.selling - parsed.purchase - (Number.isFinite(parsed.extraCost) ? parsed.extraCost : 0)) * parsed.quantity
+          : NaN;
+        const rawPct = Number.isFinite(rawMargin) && parsed.selling > 0 && parsed.quantity > 0
+          ? (rawMargin / (parsed.selling * parsed.quantity)) * 100
+          : NaN;
+        const singularUnit = lang === 'en' && unit.endsWith('s') ? unit.slice(0, -1) : unit;
+        const unitPriceLabel = Number.isFinite(parsed.selling)
+          ? `${activeCase.currency} ${Number.isInteger(parsed.selling) ? parsed.selling : parsed.selling.toFixed(2).replace(/0$/, '')}`
+          : '';
+        if (Number.isFinite(rawMargin)) {
+          $('reality-paper-main').textContent = S.paperMarginMain(money(rawMargin), Number.isFinite(rawPct) ? rawPct.toFixed(1) : '–', unitPriceLabel, singularUnit);
+        }
+        const netCard = $('reality-net-card');
+        if (!base || !base.known) {
+          $('reality-net-main').textContent = S.unknownShort;
+          $('reality-net-sub').textContent = S.unknownHeadline;
+          netCard?.classList.remove('is-breach', 'is-ok');
+          return;
+        }
+        const activeTerm = terms?.rows?.find((r) => r.key === base.termsKey);
+        const breach = base.belowMinimum === true;
+        netCard?.classList.toggle('is-breach', breach);
+        netCard?.classList.toggle('is-ok', base.belowMinimum === false);
+        $('reality-net-main').textContent = S.realNetMain(money(base.net), base.marginPct.toFixed(1), base.minimum === null ? null : (breach ? S.realBelow(money(-base.headroom)) : S.realAbove(money(base.headroom))));
+        $('reality-net-sub').textContent = activeTerm
+          ? S.realNetSub(money(activeTerm.financingTotal), money(activeTerm.peakFunding), base.lcFeeUnknown)
+          : S.unknownHeadline;
+      }
+
       function renderLanded(parsed) {
         const panel = $('landed');
         panel.hidden = !activeCase.landed;
-        if (!activeCase.landed) { lastSummary = null; return; }
+        if (!activeCase.landed) { lastSummary = null; updateRealityStrip(parsed, null, null); return; }
         const cfg = landedConfig(parsed);
         const base = calculateLanded(cfg);
         lastSummary = base.known ? { kind: 'landed', net: base.net, marginPct: base.marginPct, minimum: base.minimum, below: base.belowMinimum } : null;
         if (!base.known) {
+          updateRealityStrip(parsed, base, null);
           $('landed-headline').textContent = S.unknownHeadline;
           ['landed-stack', 'landed-sens', 'landed-terms', 'landed-duty'].forEach((id) => { $(id).innerHTML = ''; });
           $('landed-weakest').textContent = '';
@@ -185,6 +244,7 @@
         }
         const sens = sensitivity(cfg);
         const terms = compareTerms(cfg);
+        updateRealityStrip(parsed, base, terms);
         const min = base.minimum;
         const stop = lang === 'zh' ? '。' : '.';
         $('landed-headline').innerHTML = S.keeps(esc(money(base.net)), base.marginPct.toFixed(1))
@@ -287,8 +347,35 @@
         if (!activeCase.landed) lastSummary = { kind: 'known', unit: result.knownUnitContribution, total: result.knownTotalContribution };
         updateStrip();
       }
-      ['quantity', 'purchase', 'selling', 'extra-cost', 'moq', 'min-contribution', 'capital', 'duty-rate', 'lc-fee'].forEach((id) => $(id).addEventListener('input', render));
-      ['duty-bearer', 'terms'].forEach((id) => $(id).addEventListener('change', render));
+      function syncPresetButtons() {
+        const sell = Number($('selling').value);
+        const bearer = $('duty-bearer').value;
+        const term = $('terms').value;
+        const baseSell = activeCase.sellingPrice;
+        const activePreset = !activeCase.landed ? ''
+          : sell === baseSell && bearer === 'BUYER' && term === 'A' ? 'rfp90'
+          : sell === baseSell && bearer === 'BUYER' && term === 'C' ? 'staged'
+          : sell === baseSell && bearer === 'BUYER' && term === 'D' ? 'lc'
+          : Math.abs(sell - Number((baseSell * 0.95).toFixed(2))) < 0.01 && bearer === 'BUYER' && term === 'A' ? 'disc5'
+          : sell === baseSell && bearer === 'SELLER' && term === 'A' ? 'ddp'
+          : '';
+        document.querySelectorAll('.preset-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.preset === activePreset));
+      }
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!activeCase.landed) return;
+          const baseSell = activeCase.sellingPrice;
+          const p = btn.dataset.preset;
+          $('selling').value = p === 'disc5' ? Number((baseSell * 0.95).toFixed(2)) : baseSell;
+          $('duty-bearer').value = p === 'ddp' ? 'SELLER' : 'BUYER';
+          $('terms').value = p === 'staged' ? 'C' : p === 'lc' ? 'D' : 'A';
+          render();
+          writeState();
+          syncPresetButtons();
+        });
+      });
+      ['quantity', 'purchase', 'selling', 'extra-cost', 'moq', 'min-contribution', 'capital', 'duty-rate', 'lc-fee'].forEach((id) => $(id).addEventListener('input', () => { render(); syncPresetButtons(); }));
+      ['duty-bearer', 'terms'].forEach((id) => $(id).addEventListener('change', () => { render(); syncPresetButtons(); }));
       // ---- Light-tech step 1: settings live in the URL, and a live result strip. ----
       // Presentation only: no number, label or calculation is changed.
       const L = {
@@ -408,6 +495,7 @@
         fillLandedFields();
         setCaseContext(activeCase, false);
         render();
+        syncPresetButtons();
       }
       $('lang-switch').addEventListener('click', () => {
         lang = lang === 'zh' ? 'en' : 'zh';
@@ -419,6 +507,7 @@
       setCaseContext(activeCase);
       applyLanguage();
       if (restoreState()) render();
+      syncPresetButtons();
     </script>
   </body>
 </html>
