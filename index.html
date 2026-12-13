@@ -14,15 +14,15 @@
       <span class="pos">Before committing · Does the margin really hold?</span>
       <span class="links">
         <a href="https://apchen1978.github.io/commercial-decision-desk/?lang=en#mode-sample">Previous: can you take this order now?</a>
-        <a href="https://paulstradecraft.com/?lang=en#contact">Next: bring a deal to discuss →</a>
+        <a href="https://paulstradecraft.com/prototype/supplier-scorecard/?lang=en">Next: which factory gets this order? →</a>
       </span>
     </nav>
     <main class="shell">
       <header class="topbar"><div><span class="eyebrow">PAUL'S TRADECRAFT · PROTOTYPE</span><h1>Trade Profit Navigator</h1></div><span class="status">DEMO / LOCAL ONLY</span><button class="lang-switch" id="lang-switch" type="button"></button></header>
-      <section class="intro"><div><span class="eyebrow">VALUE CAPTURE DECISION TOOL</span><h2>Where can this trade business capture more value?</h2><p>Margin isn't one number: unpack the costs, then test the term that moves it most.</p></div><div class="boundary"><strong>Not a margin score.</strong><span>Mathematical opportunity is separated from commercial feasibility. UNKNOWN stays UNKNOWN.</span></div></section>
+      <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>Where can this trade business capture more value?</h2><p>Compare the next commercial lever by economics, cash exposure, risk and evidence, before committing more resources.</p></div><div class="boundary"><strong>Not a margin score.</strong><span>Mathematical opportunity is separated from commercial feasibility. UNKNOWN stays UNKNOWN.</span></div></section>
       <nav class="flow" aria-label="Decision flow"><span>01 Trade case</span><i>→</i><span>02 Value chain</span><i>→</i><span>03 Profit levers</span><i>→</i><span>04 Landed economics</span><i>→</i><span>05 Decision</span></nav>
       <section class="workspace">
-        <article class="panel case-panel"><div class="panel-kicker">01 · TRADE CASE</div><h3 id="case-title">Running shoe</h3><span id="case-label" class="tag">DEMO USD BASELINE / NOT VERIFIED</span><dl class="facts"><div><dt>Market</dt><dd id="case-market">Southeast Asia → international retail</dd></div><div><dt>Quantity</dt><dd><input id="quantity" type="number" aria-label="Quantity" inputmode="decimal" value="1000" min="1" /> <span id="unit-label">pairs</span></dd></div><div><dt id="purchase-label">Purchase price</dt><dd><input id="purchase" type="number" aria-label="Purchase price or goods cost" inputmode="decimal" value="18" min="0" /> <span id="purchase-unit">USD / pair</span></dd></div><div><dt id="selling-label">Channel price</dt><dd><input id="selling" type="number" aria-label="Selling or reference price" inputmode="decimal" value="110" min="0" /> <span id="selling-unit">USD / pair</span></dd></div><div id="extra-cost-row" hidden><dt id="extra-cost-label">Known trade + project cost</dt><dd id="extra-cost-value"></dd></div><div><dt>MOQ</dt><dd><input id="moq" type="number" aria-label="Minimum order quantity" inputmode="decimal" value="1000" min="1" /> <span id="moq-unit">pairs</span></dd></div><div><dt>Payment</dt><dd><span id="payment-terms">30% deposit / balance before shipment</span><small id="payment-note" class="field-note">Context only · not included in v0.1 calculations</small></dd></div></dl><p id="case-notice" class="connected-note" role="status" hidden></p><p id="connected-note" class="connected-note" hidden></p><div class="unknown-box"><strong>UNKNOWN</strong><span id="unknown-list">Freight, duties, warehousing, returns and achievable channel price.</span></div></article>
+        <article class="panel case-panel"><div class="panel-kicker">01 · TRADE CASE</div><h3 id="case-title">Running shoe</h3><span id="case-label" class="tag">DEMO USD BASELINE / NOT VERIFIED</span><dl class="facts"><div><dt>Market</dt><dd id="case-market">Southeast Asia → international retail</dd></div><div><dt>Quantity</dt><dd><input id="quantity" type="number" aria-label="Quantity" inputmode="decimal" value="1000" min="1" /> <span id="unit-label">pairs</span></dd></div><div><dt id="purchase-label">Purchase price</dt><dd><input id="purchase" type="number" aria-label="Purchase price or goods cost" inputmode="decimal" value="18" min="0" /> <span id="purchase-unit">USD / pair</span></dd></div><div><dt id="selling-label">Channel price</dt><dd><input id="selling" type="number" aria-label="Selling or reference price" inputmode="decimal" value="110" min="0" /> <span id="selling-unit">USD / pair</span></dd></div><div id="extra-cost-row" hidden><dt id="extra-cost-label">Known trade + project cost</dt><dd><input id="extra-cost" type="number" aria-label="Known trade and project cost" inputmode="decimal" min="0" step="0.1" /> <span id="extra-cost-unit"></span></dd></div><div><dt>MOQ</dt><dd><input id="moq" type="number" aria-label="Minimum order quantity" inputmode="decimal" value="1000" min="1" /> <span id="moq-unit">pairs</span></dd></div><div><dt>Payment</dt><dd><span id="payment-terms">30% deposit / balance before shipment</span><small id="payment-note" class="field-note">Context only · not included in v0.1 calculations</small></dd></div></dl><p id="case-notice" class="connected-note" role="status" hidden></p><p id="connected-note" class="connected-note" hidden></p><div class="unknown-box"><strong>UNKNOWN</strong><span id="unknown-list">Freight, duties, warehousing, returns and achievable channel price.</span></div></article>
         <article class="panel chain-panel"><div class="panel-kicker">02 · VALUE CHAIN</div><h3>Known economics, visible gaps</h3><div class="chain"><div id="chain-goods" class="chain-node known"><b>18</b><span>Manufacturing</span><small>DEMO USD</small></div><div class="chain-line"></div><div id="chain-middle" class="chain-node unknown"><b>?</b><span>Export / freight</span><small>UNKNOWN</small></div><div class="chain-line"></div><div id="chain-third" class="chain-node unknown"><b>?</b><span>Import / warehouse</span><small>UNKNOWN</small></div><div class="chain-line"></div><div id="chain-price" class="chain-node known"><b>110</b><span>Channel price</span><small>DEMO USD</small></div></div><div class="economics"><span id="unit-contribution-label">KNOWN UNIT CONTRIBUTION</span><strong id="unit-contribution">USD 92</strong><small id="unit-contribution-note">Known price less known manufacturing cost. Not landed profit.</small></div><div class="economics"><span id="total-contribution-label">KNOWN TOTAL CONTRIBUTION</span><strong id="total-contribution">USD 92,000</strong><small id="total-contribution-note">Trade costs and commercial feasibility remain outside this figure.</small></div></article>
         <article class="panel navigator-panel"><div class="panel-kicker">03 · PROFIT NAVIGATOR</div><h3>Top profit levers</h3><p class="muted">The smallest credible move comes first. No lever is a recommendation until its evidence is tested.</p><div id="lever-list"></div></article>
       </section>
@@ -45,14 +45,17 @@
         </div>
         <p class="landed-note">Goods cost, freight and logistics, deal cost, contingency and your minimum come from the Commercial Decision Desk planning case. <strong>ASSUMPTION</strong> items (cost of capital, duty rate, payment schedule, currency exposure) are illustrative and editable; check the duty rate for the actual product and destination. Nothing here is a market rate, a quote or a forecast.</p>
       </section>
-      <section class="owner-strip"><div><div class="panel-kicker">05 · DECISION</div><h3>What are we willing to test?</h3><p>Choose one controlled experiment, record the trade-off, then rerun the economics when new evidence arrives.</p></div><div class="owner-fields"><label>Selected lever<select><option>Supplier cost negotiation</option><option>Higher MOQ pilot</option><option>ODM / supply solution discovery</option></select></label><label>Decision<select><option>Not recorded</option><option>Test in shadow mode</option><option>Defer</option></select></label></div></section>
+      <section class="owner-strip"><div><div class="panel-kicker">05 · DECISION</div><h3>What are we willing to test?</h3><p>Choose one controlled experiment, record the trade-off, then rerun the economics when new evidence arrives.</p></div><div class="owner-fields"><label>Selected lever<select id="owner-lever"><option>Supplier cost negotiation</option><option>Higher MOQ pilot</option><option>ODM / supply solution discovery</option></select></label><label>Decision<select id="owner-decision"><option>Not recorded</option><option>Run small trial with terms</option><option>Defer</option></select></label></div></section>
+      <aside class="live-strip" id="live-strip" aria-label="Live result" hidden>
+        <div class="live-summary"><span class="live-main" id="live-main"></span><span class="live-flag" id="live-flag"></span></div>
+        <div class="live-actions"><button type="button" class="copy-btn" id="copy-summary">Copy deal summary</button><span class="copy-status" id="copy-status" role="status"></span></div>
+      </aside>
       <footer>Trade Profit Navigator v0.1 · Demo teaching case · Not real customer data · No closing probability · Decisions stay with people.</footer>
     </main>
-    <aside class="live-strip" id="live-strip" aria-label="Live result" hidden><span class="live-main" id="live-main"></span><span class="live-flag" id="live-flag"></span></aside>
     <script type="module">
       import { calculateCase, calculateLevers, formatMoney, parseInput, resolveCase } from './navigator.js?v=0.6.0';
       import { SHOCKS, calculateLanded, compareTerms, letterOfCreditCashNote, sensitivity } from './landed.js?v=0.6.0';
-      import { ZH, LEVER_ZH, SENTENCES, makeTr } from './i18n.js?v=0.1.1';
+      import { ZH, LEVER_ZH, SENTENCES, makeTr } from './i18n.js?v=0.1.0';
       const $ = (id) => document.getElementById(id);
       const resolvedCase = resolveCase(window.location.search);
       const activeCase = resolvedCase.case;
@@ -91,7 +94,8 @@
         $('extra-cost-row').hidden = !Number.isFinite(extraCost);
         if (Number.isFinite(extraCost)) {
           $('extra-cost-label').textContent = tr(caseData.extraCostLabel);
-          $('extra-cost-value').textContent = `${currency} ${extraCost} / ${unit}`;
+          if (resetInputs) $('extra-cost').value = extraCost;
+          $('extra-cost-unit').textContent = `${currency} / ${unit}`;
         }
         const connected = Boolean(caseData.connectionNote);
         $('case-notice').hidden = !resolvedCase.fellBack;
@@ -130,10 +134,30 @@
       const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const decimals = (unit) => (unit === ' days' ? 0 : 1);
 
+      const hasExtraCost = () => Number.isFinite(activeCase.knownCosts?.tradeAndProject);
+      function scaledLandedCosts(extraVal) {
+        const l = activeCase.landed;
+        if (!l) return {};
+        const baseTotal = activeCase.knownCosts?.tradeAndProject;
+        if (!Number.isFinite(extraVal) || !Number.isFinite(baseTotal) || baseTotal <= 0) {
+          return { tradeCost: l.tradeCost, dealCost: l.dealCost, contingency: l.contingency };
+        }
+        if (extraVal === baseTotal) {
+          return { tradeCost: l.tradeCost, dealCost: l.dealCost, contingency: l.contingency };
+        }
+        const ratio = extraVal / baseTotal;
+        return {
+          tradeCost: l.tradeCost * ratio,
+          dealCost: l.dealCost * ratio,
+          contingency: l.contingency * ratio,
+        };
+      }
       function landedConfig(parsed) {
         const pct = (id) => { const v = parseInput($(id).value, { allowZero: true }); return v === null ? NaN : v / 100; };
+        const costs = scaledLandedCosts(parsed.extraCost);
         return {
           ...activeCase.landed,
+          ...costs,
           quantity: parsed.quantity,
           price: parsed.selling,
           goodsCost: parsed.purchase,
@@ -221,9 +245,10 @@
       }
 
       function render() {
-        const parsed = Object.fromEntries(FIELDS.map((f) => [f.id, parseInput($(f.id).value, f.opts)]));
-        const invalid = FIELDS.filter((f) => parsed[f.id] === null);
-        FIELDS.forEach((f) => $(f.id).setAttribute('aria-invalid', String(parsed[f.id] === null)));
+        const activeFields = hasExtraCost() ? [...FIELDS, { id: 'extra-cost', key: 'extraCost', label: 'Known trade + project cost', opts: { allowZero: true } }] : FIELDS;
+        const parsed = Object.fromEntries(activeFields.map((f) => [f.key ?? f.id, parseInput($(f.id).value, f.opts)]));
+        const invalid = activeFields.filter((f) => parsed[f.key ?? f.id] === null);
+        activeFields.forEach((f) => $(f.id).setAttribute('aria-invalid', String(parsed[f.key ?? f.id] === null)));
         let inputWarning = $('input-warning');
         if (!inputWarning) {
           inputWarning = document.createElement('div');
@@ -235,7 +260,15 @@
         inputWarning.hidden = invalid.length === 0;
         inputWarning.innerHTML = `<strong>${esc(lv('INPUT CHECK'))}</strong><span></span>`;
         inputWarning.querySelector('span').textContent = S.inputCheck(invalid.map((f) => tr(f.label)).join(lang === 'zh' ? '、' : ', '));
-        const input = { ...activeCase, quantity: parsed.quantity, purchasePrice: parsed.purchase, sellingPrice: parsed.selling, moq: parsed.moq, knownCosts: { ...activeCase.knownCosts, manufacturing: parsed.purchase } };
+        const knownCosts = { ...activeCase.knownCosts, manufacturing: parsed.purchase };
+        if (hasExtraCost()) {
+          knownCosts.tradeAndProject = parsed.extraCost;
+          const chainMiddle = $('chain-middle');
+          if (chainMiddle) chainMiddle.querySelector('b').textContent = parsed.extraCost === null ? '?' : parsed.extraCost;
+        }
+        if (parsed.purchase !== null) $('chain-goods')?.querySelector('b')?.replaceChildren(document.createTextNode(String(parsed.purchase)));
+        if (parsed.selling !== null) $('chain-price')?.querySelector('b')?.replaceChildren(document.createTextNode(String(parsed.selling)));
+        const input = { ...activeCase, quantity: parsed.quantity, purchasePrice: parsed.purchase, sellingPrice: parsed.selling, moq: parsed.moq, knownCosts };
         const result = calculateCase(input);
         const casePanel = document.querySelector('.case-panel');
         let moqWarning = $('moq-warning');
@@ -254,15 +287,15 @@
         if (!activeCase.landed) lastSummary = { kind: 'known', unit: result.knownUnitContribution, total: result.knownTotalContribution };
         updateStrip();
       }
-      ['quantity', 'purchase', 'selling', 'moq', 'min-contribution', 'capital', 'duty-rate', 'lc-fee'].forEach((id) => $(id).addEventListener('input', render));
+      ['quantity', 'purchase', 'selling', 'extra-cost', 'moq', 'min-contribution', 'capital', 'duty-rate', 'lc-fee'].forEach((id) => $(id).addEventListener('input', render));
       ['duty-bearer', 'terms'].forEach((id) => $(id).addEventListener('change', render));
       // ---- Light-tech step 1: settings live in the URL, and a live result strip. ----
       // Presentation only: no number, label or calculation is changed.
       const L = {
-        zh: { result: '即時結果', net: '淨貢獻', margin: '佔售價', known: '已知總貢獻', above: '高於最低要求', below: '低於最低要求' },
-        en: { result: 'LIVE RESULT', net: 'Net contribution', margin: 'of price', known: 'Known total contribution', above: 'above your minimum', below: 'below your minimum' },
+        zh: { result: '即時結果', net: '淨貢獻', margin: '佔售價', known: '已知總貢獻', above: '高於最低要求', below: '低於最低要求', copied: '已複製試算摘要', copyFail: '複製失敗（請手動選取）' },
+        en: { result: 'LIVE RESULT', net: 'Net contribution', margin: 'of price', known: 'Known total contribution', above: 'above your minimum', below: 'below your minimum', copied: 'Summary copied', copyFail: 'Copy blocked by browser' },
       };
-      const STATE_INPUTS = { q: 'quantity', p: 'purchase', s: 'selling', m: 'moq', mc: 'min-contribution', cc: 'capital', dr: 'duty-rate', lf: 'lc-fee' };
+      const STATE_INPUTS = { q: 'quantity', p: 'purchase', s: 'selling', tc: 'extra-cost', m: 'moq', mc: 'min-contribution', cc: 'capital', dr: 'duty-rate', lf: 'lc-fee' };
       const STATE_SELECTS = { db: 'duty-bearer', t: 'terms' };
       function writeState() {
         const url = new URL(window.location.href);
@@ -312,8 +345,31 @@
         lastShown = text;
       }
 
-      ['quantity', 'purchase', 'selling', 'moq', 'min-contribution', 'capital', 'duty-rate', 'lc-fee'].forEach((id) => $(id).addEventListener('input', writeState));
+      ['quantity', 'purchase', 'selling', 'extra-cost', 'moq', 'min-contribution', 'capital', 'duty-rate', 'lc-fee'].forEach((id) => $(id).addEventListener('input', writeState));
       ['duty-bearer', 'terms'].forEach((id) => $(id).addEventListener('change', writeState));
+      $('copy-summary')?.addEventListener('click', async () => {
+        const caseTitle = $('case-title')?.textContent || '';
+        const headline = $('landed-headline')?.textContent || `${$('unit-contribution-label')?.textContent}: ${$('unit-contribution')?.textContent} / ${$('total-contribution')?.textContent}`;
+        const weakest = $('landed-weakest')?.textContent || '';
+        const leverSel = $('owner-lever')?.selectedOptions?.[0]?.textContent || '';
+        const decSel = $('owner-decision')?.selectedOptions?.[0]?.textContent || '';
+        const lines = [
+          `[Trade Profit Navigator] ${caseTitle}`,
+          `- ${$('purchase-label')?.textContent}: ${$('purchase')?.value} · ${$('selling-label')?.textContent}: ${$('selling')?.value} · ${lang === 'zh' ? '數量' : 'Qty'}: ${$('quantity')?.value}`,
+          ...(hasExtraCost() ? [`- ${$('extra-cost-label')?.textContent}: ${$('extra-cost')?.value} ${$('extra-cost-unit')?.textContent}`] : []),
+          `- ${headline}`,
+          ...(weakest ? [`- ${weakest}`] : []),
+          `- ${lang === 'zh' ? '選定測試' : 'Test next'}: ${leverSel} (${decSel})`,
+        ];
+        const statusEl = $('copy-status');
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          if (statusEl) statusEl.textContent = L[lang].copied;
+        } catch {
+          if (statusEl) statusEl.textContent = L[lang].copyFail;
+        }
+        setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 2400);
+      });
       // Static text: remember each English original once, then show the right language.
       const originals = new WeakMap();
       function translateStatic() {
@@ -345,7 +401,7 @@
         const links = document.querySelectorAll('.portfolio-nav a');
         links[0].href = `https://paulstradecraft.com/${portfolio}#three-questions`;
         links[1].href = `https://apchen1978.github.io/commercial-decision-desk/${portfolio}#mode-sample`;
-        links[2].href = `https://paulstradecraft.com/${portfolio}#contact`;
+        links[2].href = `https://paulstradecraft.com/prototype/supplier-scorecard/${portfolio}`;
         $('lang-switch').textContent = S.langButton;
         $('lang-switch').setAttribute('aria-label', lang === 'zh' ? '切換語言' : 'Switch language');
         translateStatic();
