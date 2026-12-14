@@ -20,6 +20,7 @@
     <main class="shell">
       <header class="topbar"><div><span class="eyebrow">PAUL'S TRADECRAFT · PROTOTYPE</span><h1>Trade Profit Navigator</h1></div><span class="status">DEMO / LOCAL ONLY</span><button class="lang-switch" id="lang-switch" type="button"></button></header>
       <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>The quote shows a 25% margin—does it actually hold?</h2><p>Before committing, separate paper margin from real take-home: test freight, funding cost, import duty, and a buyer discount side by side.</p></div><div class="boundary"><strong>Not a margin score.</strong><span>Mathematical opportunity is separated from commercial feasibility. UNKNOWN stays UNKNOWN.</span></div></section>
+      <p class="case-switch"><a id="case-switch-link" href="?case=food-001"></a></p>
       <details class="gloss" id="gloss"><summary id="gloss-title"></summary><dl id="gloss-list"></dl></details>
       <section class="reality-strip panel" id="reality-strip" aria-label="Reality check" hidden>
         <p class="reality-verdict" id="reality-verdict" role="status"></p>
@@ -513,6 +514,9 @@
         links[0].href = `https://paulstradecraft.com/${portfolio}#three-questions`;
         links[1].href = `https://apchen1978.github.io/commercial-decision-desk/${portfolio}#mode-sample`;
         links[2].href = `https://paulstradecraft.com/prototype/supplier-scorecard/${portfolio}`;
+        const onSmall = resolvedCase.case.id === 'FOOD-001';
+        $('case-switch-link').textContent = onSmall ? S.caseBig : S.caseSmall;
+        $('case-switch-link').href = `?case=${onSmall ? 'gulf-001' : 'food-001'}&lang=${lang}`;
         $('gloss-title').textContent = S.glossTitle;
         $('gloss-list').innerHTML = S.glossItems.map(([term, def]) => `<dt>${term}</dt><dd>${def}</dd>`).join('');
         $('sailing-q').textContent = S.sailingQuestion;
@@ -521,6 +525,7 @@
         $('lang-switch').textContent = S.langButton;
         $('lang-switch').setAttribute('aria-label', lang === 'zh' ? '切換語言' : 'Switch language');
         translateStatic();
+        if (resolvedCase.case.id === 'FOOD-001') $('reality-strip').querySelector('[data-preset="rfp90"]').textContent = S.baselineSmall;
         fillLandedFields();
         setCaseContext(activeCase, false);
         render();
