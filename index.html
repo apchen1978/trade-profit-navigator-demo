@@ -47,6 +47,7 @@
           <button type="button" class="preset-btn" data-preset="disc5">Buyer asks 5% off</button>
           <button type="button" class="preset-btn" data-preset="ddp">Seller absorbs 5% duty</button>
         </div>
+        <p class="sailing-ext" id="sailing-ext"><span id="sailing-q"></span> <a id="sailing-link" href="https://paulstradecraft.com/prototype/before-sailing/?lang=en"></a></p>
       </section>
       <nav class="flow" aria-label="Decision flow"><span>01 Trade case</span><i>→</i><span>02 Value chain</span><i>→</i><span>03 Profit levers</span><i>→</i><span>04 Landed economics</span><i>→</i><span>05 Decision</span></nav>
       <section class="workspace">
@@ -511,6 +512,9 @@
         links[0].href = `https://paulstradecraft.com/${portfolio}#three-questions`;
         links[1].href = `https://apchen1978.github.io/commercial-decision-desk/${portfolio}#mode-sample`;
         links[2].href = `https://paulstradecraft.com/prototype/supplier-scorecard/${portfolio}`;
+        $('sailing-q').textContent = S.sailingQuestion;
+        $('sailing-link').textContent = S.sailingCta;
+        $('sailing-link').href = `https://paulstradecraft.com/prototype/before-sailing/?lang=${lang}`;
         $('lang-switch').textContent = S.langButton;
         $('lang-switch').setAttribute('aria-label', lang === 'zh' ? '切換語言' : 'Switch language');
         translateStatic();
