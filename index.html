@@ -521,7 +521,7 @@
         $('gloss-list').innerHTML = S.glossItems.map(([term, def]) => `<dt>${term}</dt><dd>${def}</dd>`).join('');
         $('sailing-q').textContent = S.sailingQuestion;
         $('sailing-link').textContent = S.sailingCta;
-        $('sailing-link').href = `https://paulstradecraft.com/prototype/before-sailing/?lang=${lang}`;
+        $('sailing-link').href = `https://paulstradecraft.com/prototype/${resolvedCase.case.id === 'FOOD-001' ? 'before-sailing-food' : 'before-sailing'}/?lang=${lang}`;
         $('lang-switch').textContent = S.langButton;
         $('lang-switch').setAttribute('aria-label', lang === 'zh' ? '切換語言' : 'Switch language');
         translateStatic();
