@@ -80,3 +80,17 @@
   .chain-node{padding:11px 8px}
   .chain-line{display:none}
 }
+
+.reality-verdict{margin:0 0 12px;font-size:17px;font-weight:800;color:var(--forest);letter-spacing:-.01em;line-height:1.4}
+.reality-verdict.is-breach{color:#a1432a}
+.reality-verdict:empty{display:none}
+.reality-bars{display:grid;gap:6px;margin:0 0 14px}
+.rbar{position:relative;height:28px;background:#ece9df;border-radius:6px;overflow:hidden}
+.rbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.rbar-paper i{background:#c9c4b2}
+.rbar-net i{background:var(--forest)}
+.rbar span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:#0e1d17;mix-blend-mode:normal;text-shadow:0 0 6px #fffe}
+.rbar-net span{color:#fff;text-shadow:0 0 4px #0008}
+.rbar-min{position:absolute;top:-2px;bottom:-2px;width:0;border-left:2px dashed #a1432a}
+.rbar-legend{font-size:12px;color:#a1432a;font-weight:600;min-height:1em}
+@media(prefers-reduced-motion:reduce){.rbar i{transition:none}}
