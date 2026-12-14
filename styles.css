@@ -98,3 +98,9 @@
 .sailing-ext{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);line-height:1.6}
 .sailing-ext a{color:var(--forest);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .sailing-ext a:hover{color:var(--ink)}
+
+.gloss{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.gloss summary{cursor:pointer;color:var(--forest);font-weight:700;padding:6px 0}
+.gloss dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.gloss dt{color:var(--ink);font-weight:700}.gloss dd{margin:0}
+@media(max-width:560px){.gloss dl{grid-template-columns:1fr;gap:1px}.gloss dd{margin-bottom:8px}}
