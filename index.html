@@ -21,6 +21,12 @@
       <header class="topbar"><div><span class="eyebrow">PAUL'S TRADECRAFT · PROTOTYPE</span><h1>Trade Profit Navigator</h1></div><span class="status">DEMO / LOCAL ONLY</span><button class="lang-switch" id="lang-switch" type="button"></button></header>
       <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>The quote shows a 25% margin—does it actually hold?</h2><p>Before committing, separate paper margin from real take-home: test freight, funding cost, import duty, and a buyer discount side by side.</p></div><div class="boundary"><strong>Not a margin score.</strong><span>Mathematical opportunity is separated from commercial feasibility. UNKNOWN stays UNKNOWN.</span></div></section>
       <section class="reality-strip panel" id="reality-strip" aria-label="Reality check" hidden>
+        <p class="reality-verdict" id="reality-verdict" role="status"></p>
+        <div class="reality-bars" id="reality-bars" aria-hidden="true">
+          <div class="rbar rbar-paper"><i id="bar-paper"></i><span id="bar-paper-label"></span></div>
+          <div class="rbar rbar-net"><i id="bar-net"></i><b class="rbar-min" id="bar-min"></b><span id="bar-net-label"></span></div>
+          <div class="rbar-legend" id="bar-legend"></div>
+        </div>
         <div class="reality-compare">
           <div class="reality-card reality-paper">
             <span class="eyebrow">ON PAPER QUOTE</span>
@@ -212,6 +218,7 @@
           $('reality-paper-main').textContent = S.paperMarginMain(money(rawMargin), Number.isFinite(rawPct) ? rawPct.toFixed(1) : '–', unitPriceLabel, singularUnit);
         }
         const netCard = $('reality-net-card');
+        const verdictEl = $('reality-verdict'); if (verdictEl) verdictEl.textContent = '';
         if (!base || !base.known) {
           $('reality-net-main').textContent = S.unknownShort;
           $('reality-net-sub').textContent = S.unknownHeadline;
@@ -222,6 +229,21 @@
         const breach = base.belowMinimum === true;
         netCard?.classList.toggle('is-breach', breach);
         netCard?.classList.toggle('is-ok', base.belowMinimum === false);
+        if (Number.isFinite(rawMargin) && Number.isFinite(base.net)) {
+          const top = Math.max(rawMargin, base.net, base.minimum ?? 0) || 1;
+          $('bar-paper').style.width = (rawMargin / top * 100).toFixed(1) + '%';
+          $('bar-net').style.width = (Math.max(0, base.net) / top * 100).toFixed(1) + '%';
+          const minEl = $('bar-min');
+          if (base.minimum !== null && base.minimum !== undefined) { minEl.hidden = false; minEl.style.left = (base.minimum / top * 100).toFixed(1) + '%'; } else { minEl.hidden = true; }
+          $('bar-paper-label').textContent = S.barPaper(money(rawMargin));
+          $('bar-net-label').textContent = S.barNet(money(base.net));
+          $('bar-legend').textContent = base.minimum === null || base.minimum === undefined ? '' : S.barMin(money(base.minimum));
+          $('reality-net-card')?.classList.add('has-bars');
+        }
+        if (verdictEl && base.minimum !== null && base.minimum !== undefined) {
+          verdictEl.textContent = breach ? S.verdictBreach(money(-base.headroom)) : S.verdictOk(money(base.headroom));
+          verdictEl.classList.toggle('is-breach', breach);
+        }
         $('reality-net-main').textContent = S.realNetMain(money(base.net), base.marginPct.toFixed(1), base.minimum === null ? null : (breach ? S.realBelow(money(-base.headroom)) : S.realAbove(money(base.headroom))));
         $('reality-net-sub').textContent = activeTerm
           ? S.realNetSub(money(activeTerm.financingTotal), money(activeTerm.peakFunding), base.lcFeeUnknown)
