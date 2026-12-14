@@ -1,5 +1,5 @@
 import { CASE_001, CASES } from "./cases.js";
-export { CASE_001, CASE_GULF_001, CASES } from "./cases.js";
+export { CASE_001, CASE_GULF_001, CASE_FOOD_001, CASES } from "./cases.js";
 
 // Which case a page address asks for. An address with no case shows the default example. An address
 // that names a case that does not exist still shows the default example, but says so

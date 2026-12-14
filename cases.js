@@ -75,7 +75,53 @@ export const CASE_GULF_001 = {
   unknowns: ["Released purchase-order quantity and phased schedule", "Binding 30% / 70% payment triggers", "Final commercial approver and scope acceptance"]
 };
 
+// A small first order, for readers whose deals are nearer USD 30,000 than USD 144,000.
+// Every number is an invented example; nothing here is a quote or a real customer.
+export const CASE_FOOD_001 = {
+  id: "FOOD-001",
+  label: "DEMO SMALL ORDER / EXAMPLE NUMBERS / NOT VERIFIED",
+  product: "Paper food boxes (demo)",
+  market: "Taiwan → Malaysia bakery chain (demo)",
+  quantity: 30000,
+  unit: "pieces",
+  unitZh: "個",
+  unitContributionNote: "Example price less example goods, freight and document cost per box. It does not settle the payment terms.",
+  purchasePrice: 0.58, // Demo input, not a supplier quote
+  sellingPrice: 1,
+  currency: "USD",
+  moq: 20000,
+  paymentTerms: "Buyer asks for payment 60 days after delivery (not agreed)",
+  paymentNote: "Context only · the buyer's request, not an agreed term",
+  evidence: "SYNTHETIC",
+  knownCosts: { manufacturing: 0.58, tradeAndProject: 0.13 },
+  extraCostLabel: "Known freight + documents cost",
+  connectionNote: "A small example first order: 30,000 boxes at USD 1.00 is USD 30,000 of revenue. All figures are example data, not a quote and not a real customer.",
+  economicsBoundary: "EXAMPLE FIGURES · PAYMENT TERMS AND CERTIFICATES REMAIN UNCONFIRMED",
+  totalContributionNote: "Example margin before payment terms, funding cost and duty are taken into account.",
+  landed: {
+    tradeCost: 0.07, // ASSUMPTION: freight to the buyer's port
+    dealCost: 0.04, // ASSUMPTION: documents, testing and sampling
+    contingency: 0.02, // ASSUMPTION
+    minimumContribution: 6000, // Example minimum set by the owner: 20% of the USD 30,000 revenue
+    dutyRate: 0.05, // ASSUMPTION: illustrative rate; verify for the actual HS code and destination
+    dutyBearer: "BUYER",
+    costOfCapital: 0.1, // ASSUMPTION: a small firm's annual cost of working capital
+    fxShare: 1, // ASSUMPTION: goods are paid in another currency than the quote currency
+    timeline: { depositShare: 0.3, depositDay: 0, balanceDay: 20, otherCostDay: 30, deliveryDay: 45 }, // ASSUMPTION: schedule
+    terms: {
+      A: { label: "Buyer's request: payment 60 days after delivery", receipts: [{ share: 1, base: "delivery", offset: 60, late: true }] },
+      B: { label: "Buyer offers: 30% advance, 70% 30 days after delivery", receipts: [{ share: 0.3, day: 0 }, { share: 0.7, base: "delivery", offset: 30, late: true }] },
+      C: { label: "Staged: 30% at order, 40% before shipment, 30% 30 days after delivery", receipts: [{ share: 0.3, day: 0 }, { share: 0.4, day: 30 }, { share: 0.3, base: "delivery", offset: 30, late: true }] },
+      D: { label: "Letter of credit at sight: paid when shipping documents are accepted", lc: true, receipts: [{ share: 1, day: 32, late: true }] },
+      E: { label: "Full prepayment before production", receipts: [{ share: 1, day: 0 }] },
+    },
+    activeTerms: "A",
+  },
+  unknowns: ["Whether the buyer accepts an advance or staged payment", "Food-contact certificate for the destination market", "Reorder volume after the first order"]
+};
+
 export const CASES = {
   "case-001": CASE_001,
   "gulf-001": CASE_GULF_001,
+  "food-001": CASE_FOOD_001,
 };
