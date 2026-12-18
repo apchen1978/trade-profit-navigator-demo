@@ -48,7 +48,7 @@ export const CASE_GULF_001 = {
   extraCostLabel: "Known trade + project cost",
   connectionNote: "Shared planning basis with the Commercial Decision Desk Gulf Coast Hospitality sample: 12,000 metres (one metre = one metre of finished width, excluding on-site installation) × USD 12 CIF, with USD 6.60 goods cost and USD 2.40 known trade/project/reserve cost per metre. The USD 6.60 goods cost is a demo assumption, not a supplier quote. The released volume and binding payment terms remain unresolved.",
   economicsBoundary: "KNOWN DECISION DESK PLANNING COSTS · RELEASED VOLUME AND BINDING PAYMENT TERMS REMAIN UNKNOWN",
-  totalContributionNote: "Matches the decision desk planning expected net contribution before unresolved payment terms are accepted.",
+  totalContributionNote: "Matches the decision desk planning figure. Funding cost from the unresolved payment terms is not deducted yet; the take-home above does that.",
   // Landed-economics basis. tradeCost, dealCost, contingency and the minimum come
   // from the canonical demo case (USD 12,600 / 10,800 / 5,400;
   // fixed minimum USD 28,800). Everything marked ASSUMPTION is illustrative and editable.
