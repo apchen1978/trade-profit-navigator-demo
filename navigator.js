@@ -1,4 +1,4 @@
-import { CASE_001, CASES } from "./cases.js";
+import { CASE_GULF_001, CASES } from "./cases.js";
 export { CASE_001, CASE_GULF_001, CASE_FOOD_001, CASES } from "./cases.js";
 
 // Which case a page address asks for. An address with no case shows the default example. An address
@@ -6,9 +6,11 @@ export { CASE_001, CASE_GULF_001, CASE_FOOD_001, CASES } from "./cases.js";
 // (fellBack: true) so the page can tell the reader instead of silently showing something else.
 export function resolveCase(search = "") {
   const requested = new URLSearchParams(search).get("case");
-  if (requested === null || requested === "") return { case: CASE_001, requested: null, fellBack: false };
+  // The Abu Dhabi hotel case is the default: it is the one the portfolio links to, and the only one
+  // that shows the take-home after payment terms. The running-shoe case stays at ?case=case-001.
+  if (requested === null || requested === "") return { case: CASE_GULF_001, requested: null, fellBack: false };
   const found = Object.hasOwn(CASES, requested) ? CASES[requested] : undefined;
-  return found ? { case: found, requested, fellBack: false } : { case: CASE_001, requested, fellBack: true };
+  return found ? { case: found, requested, fellBack: false } : { case: CASE_GULF_001, requested, fellBack: true };
 }
 
 export function getCaseFromSearch(search = "") {
@@ -82,9 +84,10 @@ function moqTierScenario(input, levers) {
 }
 
 // Display text may change ("DEMO" / "示範"); the state token drives the CSS class, so keep it stable.
+const EVIDENCE_STATE = { DEMO: "SYNTHETIC", Demo: "SYNTHETIC", "示範": "SYNTHETIC", Assumption: "HYPOTHESIS", "假設": "HYPOTHESIS", "Public claim": "PUBLIC_CLAIM", "公開說法": "PUBLIC_CLAIM" };
 const evidenceStateOf = (evidence) => {
   const head = evidence.split(" · ")[0];
-  return head === "DEMO" || head === "示範" ? "SYNTHETIC" : head;
+  return EVIDENCE_STATE[head] ?? head;
 };
 
 export function calculateLevers(input, lang = "en", pack = DEFAULT_PACK) {
@@ -97,13 +100,13 @@ export function calculateLevers(input, lang = "en", pack = DEFAULT_PACK) {
   const unit = input.unit ?? "units";
   const units = (n) => `${n.toLocaleString("en-US")} ${unit}`;
   const evidence = input.evidence === "SYNTHETIC"
-    ? "DEMO · decision desk planning basis, not binding terms"
-    : "PUBLIC_CLAIM · purchase price is not verified";
+    ? "Demo · decision desk planning basis, not binding terms"
+    : "Public claim · purchase price is not verified";
   return [
     {
       id: "cost",
       title: `Test a ${levers.supplierCostCutPct}% supplier cost reduction`,
-      direction: supplierSaving === null || !positive(input.quantity) ? "UPSIDE = UNKNOWN" : `+${formatMoney(supplierSaving * input.quantity, input.currency)} known contribution before trade costs`,
+      direction: supplierSaving === null || !positive(input.quantity) ? "Upside: unknown" : `+${formatMoney(supplierSaving * input.quantity, input.currency)} on paper, before payment terms and risk`,
       cash: "No new inventory requirement if volume stays unchanged",
       risk: "Supplier quality, lead time or certification may change",
       evidence,
@@ -116,14 +119,14 @@ export function calculateLevers(input, lang = "en", pack = DEFAULT_PACK) {
       id: "moq",
       title: "Test higher MOQ economics",
       direction: tier === null
-        ? "UPSIDE = UNKNOWN"
+        ? "Upside: unknown"
         : `Saves ${formatMoney(tier.savingOnNeededUnits, input.currency)} on the ${units(tier.need)} you need, only if the tier price is real`,
       cash: tier === null
-        ? "UNKNOWN"
+        ? "Unknown"
         : `Commits ${formatMoney(tier.commit, input.currency)} for ${units(tier.tierQty)} (${tier.incrementalCash >= 0 ? "+" : "-"}${formatMoney(Math.abs(tier.incrementalCash), input.currency)} vs ordering ${units(tier.executableQty)}); ${units(tier.inventoryUnits)} become inventory${tier.topUpCash > 0 ? `. MOQ top-up: ${formatMoney(tier.topUpCash, input.currency)} to reach the minimum order` : ""}`,
-      risk: "Demand, inventory holding and obsolescence remain UNKNOWN",
-      evidence: `HYPOTHESIS · a +${levers.moqTierUpliftPct}% volume tier at ${levers.moqTierDiscountPct}% lower unit price are scenario assumptions, not quotes`,
-      unknown: tier === null ? "UNKNOWN · quantity and purchase price are required" : `Whether demand absorbs the extra ${units(tier.inventoryUnits)}`,
+      risk: "Demand, inventory holding and obsolescence are still unknown",
+      evidence: `Assumption · a +${levers.moqTierUpliftPct}% volume tier at ${levers.moqTierDiscountPct}% lower unit price are scenario assumptions, not quotes`,
+      unknown: tier === null ? "Unknown · quantity and purchase price are required" : `Whether demand absorbs the extra ${units(tier.inventoryUnits)}`,
       next: "Obtain a rolling forecast or buyer commitment before increasing MOQ",
       owner: "Decide whether the cash exposure is acceptable for the test order",
       sort: 2,
@@ -131,11 +134,11 @@ export function calculateLevers(input, lang = "en", pack = DEFAULT_PACK) {
     {
       id: "odm",
       title: "Explore OEM → ODM / supply solution",
-      direction: "UPSIDE = UNKNOWN · no selling-price increase is assumed",
-      cash: "Design, packaging, certification and coordination costs are UNKNOWN",
+      direction: "Upside: unknown · no selling-price increase is assumed",
+      cash: "Design, packaging, certification and coordination costs are still unknown",
       risk: "Execution scope expands before commercial demand is proven",
-      evidence: "HYPOTHESIS · product, QC and delivery coordination may add value",
-      unknown: "UNKNOWN · Buyer willingness to pay and required capability scope",
+      evidence: "Assumption · product, QC and delivery coordination may add value",
+      unknown: "Still unknown: whether buyers will pay for it, and what capability it needs",
       next: "Ask one target buyer which coordination problem they would pay to remove",
       owner: "Choose whether to test a narrow service bundle or stay product-only",
       sort: 3,
@@ -156,12 +159,12 @@ function calculateLeversZh(input, base, supplierSaving, tier, levers) {
   const units = (n) => `${n.toLocaleString("en-US")} ${unit}`;
   const evidence = input.evidence === "SYNTHETIC"
     ? "示範 · 商務決策工作台規劃基準，不是具約束力的條件"
-    : "PUBLIC_CLAIM · 採購價未經驗證";
+    : "公開說法 · 採購價未經驗證";
   return [
     {
       id: "cost",
       title: `試試把供應商成本降低 ${levers.supplierCostCutPct}%`,
-      direction: supplierSaving === null || !positive(input.quantity) ? "上行空間 = UNKNOWN" : `+${formatMoney(supplierSaving * input.quantity, input.currency)} 已知貢獻（還沒扣貿易成本）`,
+      direction: supplierSaving === null || !positive(input.quantity) ? "能多賺多少：未知" : `紙上毛利 +${formatMoney(supplierSaving * input.quantity, input.currency)}（還沒算付款條件與風險）`,
       cash: "數量不變的話，不需要新增庫存",
       risk: "供應商的品質、交期或認證可能改變",
       evidence,
@@ -174,14 +177,14 @@ function calculateLeversZh(input, base, supplierSaving, tier, levers) {
       id: "moq",
       title: "試算更高 MOQ 的經濟效益",
       direction: tier === null
-        ? "上行空間 = UNKNOWN"
+        ? "能多賺多少：未知"
         : `只有在階梯價是真的前提下，你需要的 ${units(tier.need)} 能省 ${formatMoney(tier.savingOnNeededUnits, input.currency)}`,
       cash: tier === null
-        ? "UNKNOWN"
+        ? "未知"
         : `為 ${units(tier.tierQty)} 承諾 ${formatMoney(tier.commit, input.currency)}（相較下單 ${units(tier.executableQty)}，${tier.incrementalCash >= 0 ? "+" : "-"}${formatMoney(Math.abs(tier.incrementalCash), input.currency)}）；其中 ${units(tier.inventoryUnits)} 會變成庫存${tier.topUpCash > 0 ? `。MOQ 補足：為了湊到最低訂購量，需要 ${formatMoney(tier.topUpCash, input.currency)}` : ""}`,
-      risk: "需求、庫存持有與過時的風險仍是 UNKNOWN",
-      evidence: `HYPOTHESIS · 數量階梯 +${levers.moqTierUpliftPct}%、單價低 ${levers.moqTierDiscountPct}%，只是情境假設，不是報價`,
-      unknown: tier === null ? "UNKNOWN · 需要先有數量與採購價" : `需求能不能消化多出來的 ${units(tier.inventoryUnits)}`,
+      risk: "賣不賣得掉、庫存放多久、會不會過時，都還不知道",
+      evidence: `假設 · 數量階梯 +${levers.moqTierUpliftPct}%、單價低 ${levers.moqTierDiscountPct}%，只是情境假設，不是報價`,
+      unknown: tier === null ? "未知 · 需要先有數量與採購價" : `需求能不能消化多出來的 ${units(tier.inventoryUnits)}`,
       next: "提高 MOQ 之前，先取得滾動預測或買方承諾",
       owner: "決定這筆試單的現金曝險能不能接受",
       sort: 2,
@@ -189,11 +192,11 @@ function calculateLeversZh(input, base, supplierSaving, tier, levers) {
     {
       id: "odm",
       title: "探索 OEM → ODM / 供應方案",
-      direction: "上行空間 = UNKNOWN · 沒有假設任何售價上漲",
-      cash: "設計、包裝、認證與協調成本都是 UNKNOWN",
+      direction: "能多賺多少：未知 · 沒有假設任何售價上漲",
+      cash: "設計、包裝、認證與協調成本都還不知道",
       risk: "在商業需求被證實之前，執行範圍就先擴大了",
-      evidence: "HYPOTHESIS · 產品、品管與交貨協調可能創造價值",
-      unknown: "UNKNOWN · 買方願不願意付錢、需要的能力範圍",
+      evidence: "假設 · 產品、品管與交貨協調可能創造價值",
+      unknown: "買方願不願意付錢、需要哪些能力，都還不知道",
       next: "問一位目標買方：哪一個協調問題，他願意付錢解決",
       owner: "選擇要試一個窄的服務組合，還是維持只賣產品",
       sort: 3,

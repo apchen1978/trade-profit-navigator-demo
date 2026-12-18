@@ -106,3 +106,30 @@
 @media(max-width:560px){.gloss dl{grid-template-columns:1fr;gap:1px}.gloss dd{margin-bottom:8px}}
 
 .case-switch{margin:0 0 12px;font-size:13.5px}.case-switch a{color:var(--forest);font-weight:700;text-underline-offset:3px}
+
+/* Hidden rows must stay hidden even though .facts div sets display:grid. */
+.facts div[hidden]{display:none}
+
+/* Top summary: which case, and the weakest link, before the reader scrolls. */
+.reality-case{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.reality-case:empty{display:none}
+.reality-weakest{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--ink)}
+.reality-weakest a{color:var(--forest);font-weight:700;white-space:nowrap}
+
+/* First-visit guide. */
+.guide-reopen{margin-top:16px;font:inherit;font-size:13px;font-weight:700;color:var(--forest);background:transparent;border:1px solid #b9a47c;padding:7px 12px;cursor:pointer}
+.guide-reopen:hover,.guide-reopen:focus-visible{background:#f1eee6}
+.guide{max-width:560px;width:calc(100% - 32px);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:26px 26px 22px;box-shadow:0 18px 50px rgba(22,53,43,.18)}
+.guide::backdrop{background:rgba(22,53,43,.42)}
+.guide h2{font-size:24px;letter-spacing:-.02em;margin:0 28px 10px 0;max-width:none}
+.guide h3{font-size:12px;letter-spacing:.12em;color:var(--amber);margin:16px 0 6px}
+.guide-lead{font-size:15px;line-height:1.55}
+.guide-steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}
+.guide-terms{margin:0;display:grid;gap:6px;font-size:13px}
+.guide-terms div{display:grid;grid-template-columns:76px 1fr;gap:10px}
+.guide-terms dt{font-weight:700;color:var(--forest)}
+.guide-terms dd{margin:0;color:var(--muted)}
+.guide-demo{margin-top:14px;font-size:12px;color:var(--muted);border-left:2px solid var(--amber);padding-left:10px}
+.guide-start{margin-top:18px;width:100%;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--forest);border:0;padding:11px;cursor:pointer}
+.guide-close{position:absolute;top:12px;right:14px;font-size:24px;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px}
+@media(max-width:520px){.guide{padding:22px 18px 18px}.guide h2{font-size:21px}.guide-terms div{grid-template-columns:1fr;gap:0}}

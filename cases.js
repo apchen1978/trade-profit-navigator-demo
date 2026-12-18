@@ -41,14 +41,14 @@ export const CASE_GULF_001 = {
   sellingPrice: baseline.pricePerUnitUsd,
   currency: "USD",
   moq: baseline.quantity,
-  paymentTerms: "UNRESOLVED: RFP says 90 days after delivery; referral note mentions 30% advance",
+  paymentTerms: "Not settled: the tender says 90 days after delivery; a referral note mentions 30% advance",
   paymentNote: "Context only · the payment contradiction is not used to rank a lever",
   evidence: "SYNTHETIC",
   knownCosts: { manufacturing: baseline.costsPerUnitUsd.goods, tradeAndProject: Math.round((baseline.costsPerUnitUsd.tradeLogistics + baseline.costsPerUnitUsd.dealSpecific + baseline.costsPerUnitUsd.contingency) * 100) / 100 },
   extraCostLabel: "Known trade + project cost",
   connectionNote: "Shared planning basis with the Commercial Decision Desk Gulf Coast Hospitality sample: 12,000 metres (one metre = one metre of finished width, excluding on-site installation) × USD 12 CIF, with USD 6.60 goods cost and USD 2.40 known trade/project/reserve cost per metre. The USD 6.60 goods cost is a demo assumption, not a supplier quote. The released volume and binding payment terms remain unresolved.",
   economicsBoundary: "KNOWN DECISION DESK PLANNING COSTS · RELEASED VOLUME AND BINDING PAYMENT TERMS REMAIN UNKNOWN",
-  totalContributionNote: "Matches the decision desk planning expected net contribution before unresolved payment terms are accepted.",
+  totalContributionNote: "Matches the decision desk planning figure. Funding cost from the unresolved payment terms is not deducted yet; the take-home above does that.",
   // Landed-economics basis. tradeCost, dealCost, contingency and the minimum come
   // from the canonical demo case (USD 12,600 / 10,800 / 5,400;
   // fixed minimum USD 28,800). Everything marked ASSUMPTION is illustrative and editable.
@@ -63,8 +63,8 @@ export const CASE_GULF_001 = {
     fxShare: 1, // ASSUMPTION: goods cost is paid in a currency other than the quote currency
     timeline: { depositShare: 0.3, depositDay: 0, balanceDay: 45, otherCostDay: 60, deliveryDay: 75 }, // ASSUMPTION: schedule
     terms: {
-      A: { label: "RFP: payment 90 days after delivery", receipts: [{ share: 1, base: "delivery", offset: 90, late: true }] },
-      B: { label: "Referral note: 30% advance; timing of the 70% is UNKNOWN (assumed before shipment)", receipts: [{ share: 0.3, day: 0 }, { share: 0.7, day: 60, late: true }] },
+      A: { label: "Tender: payment 90 days after delivery", receipts: [{ share: 1, base: "delivery", offset: 90, late: true }] },
+      B: { label: "Referral note: 30% advance; timing of the other 70% unknown (assumed before shipment)", receipts: [{ share: 0.3, day: 0 }, { share: 0.7, day: 60, late: true }] },
       // First-order options a seller could propose. Schedules are ASSUMPTIONS the decision-maker can compare, not terms any buyer has agreed.
       C: { label: "Staged: 30% at order, 40% before shipment, 30% 30 days after delivery", receipts: [{ share: 0.3, day: 0 }, { share: 0.4, day: 60 }, { share: 0.3, base: "delivery", offset: 30, late: true }] },
       D: { label: "Letter of credit at sight: paid when shipping documents are accepted", lc: true, receipts: [{ share: 1, day: 62, late: true }] },
