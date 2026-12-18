@@ -7,7 +7,7 @@ export { CASE_001, CASE_GULF_001, CASE_FOOD_001, CASES } from "./cases.js";
 export function resolveCase(search = "") {
   const requested = new URLSearchParams(search).get("case");
   // The Abu Dhabi hotel case is the default: it is the one the portfolio links to, and the only one
-  // that shows the take-home after payment terms. The running-shoe case stays at ?case=case-001.
+  // that shows the adjusted contribution margin after payment terms. The running-shoe case stays at ?case=case-001.
   if (requested === null || requested === "") return { case: CASE_GULF_001, requested: null, fellBack: false };
   const found = Object.hasOwn(CASES, requested) ? CASES[requested] : undefined;
   return found ? { case: found, requested, fellBack: false } : { case: CASE_GULF_001, requested, fellBack: true };
@@ -106,7 +106,7 @@ export function calculateLevers(input, lang = "en", pack = DEFAULT_PACK) {
     {
       id: "cost",
       title: `Test a ${levers.supplierCostCutPct}% supplier cost reduction`,
-      direction: supplierSaving === null || !positive(input.quantity) ? "Upside: unknown" : `+${formatMoney(supplierSaving * input.quantity, input.currency)} on paper, before payment terms and risk`,
+      direction: supplierSaving === null || !positive(input.quantity) ? "Upside: unknown" : `+${formatMoney(supplierSaving * input.quantity, input.currency)} contribution margin, before payment terms and risk`,
       cash: "No new inventory requirement if volume stays unchanged",
       risk: "Supplier quality, lead time or certification may change",
       evidence,
@@ -164,7 +164,7 @@ function calculateLeversZh(input, base, supplierSaving, tier, levers) {
     {
       id: "cost",
       title: `試試把供應商成本降低 ${levers.supplierCostCutPct}%`,
-      direction: supplierSaving === null || !positive(input.quantity) ? "能多賺多少：未知" : `紙上毛利 +${formatMoney(supplierSaving * input.quantity, input.currency)}（還沒算付款條件與風險）`,
+      direction: supplierSaving === null || !positive(input.quantity) ? "能多賺多少：未知" : `邊際貢獻 +${formatMoney(supplierSaving * input.quantity, input.currency)}（還沒算付款條件與風險）`,
       cash: "數量不變的話，不需要新增庫存",
       risk: "供應商的品質、交期或認證可能改變",
       evidence,
