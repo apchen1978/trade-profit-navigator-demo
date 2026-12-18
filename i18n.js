@@ -203,7 +203,7 @@ export const LEVER_ZH = {
 export const SENTENCES = {
   en: {
     unknownHeadline: "Unknown: enter a valid quantity, prices, cost of capital and duty rate. Blank or invalid inputs are never treated as zero.",
-    keeps: (net, pct) => `After freight, funding cost and deal costs, the adjusted contribution margin is <strong>${net}</strong> (${pct}% of price)`,
+    keeps: (net, pct) => `After goods, freight, deal costs and funding cost, the adjusted contribution margin is <strong>${net}</strong> (${pct}% of price)`,
     above: (headroom, min) => `, <strong>${headroom} above</strong> your ${min} minimum.`,
     below: (gap, min) => `, <strong>${gap} below</strong> your ${min} minimum.`,
     lcMissing: " <strong>Letter-of-credit bank fees are not entered, so they are not included.</strong>",
@@ -271,7 +271,7 @@ export const SENTENCES = {
   },
   zh: {
     unknownHeadline: "未知：請輸入有效的數量、價格、資金成本與關稅率。空白或無效的輸入，不會被當成零。",
-    keeps: (net, pct) => `扣掉運費、資金成本與交易成本後，調整後邊際貢獻 <strong>${net}</strong>（佔售價 ${pct}%）`,
+    keeps: (net, pct) => `扣掉貨款、運費、交易成本與資金成本後，調整後邊際貢獻 <strong>${net}</strong>（佔售價 ${pct}%）`,
     above: (headroom, min) => `，比你的底線 ${min} <strong>多 ${headroom}</strong>。`,
     below: (gap, min) => `，比你的底線 ${min} <strong>少 ${gap}</strong>。`,
     lcMissing: " <strong>信用狀銀行費用還沒填，所以沒有算進去。</strong>",
