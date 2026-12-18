@@ -28,7 +28,7 @@ export const GUIDE = {
     stepsTitle: "How to read it",
     steps: [
       "Start with the summary at the top: does the take-home stay above your minimum, and how far can the price drop?",
-      "Press a button such as \"Buyer asks for 5% off\" and watch the take-home and the cash you must put up change.",
+      "Press a button such as \"Buyer asks 5% off\" and watch the take-home and the cash you must put up change.",
       "For the reasons, scroll to \"04\": where each dollar goes, and which change hits your minimum first.",
       "Finally, in \"05\", note which step you would try first. You make the call; the tool only does the math.",
     ],
