@@ -41,7 +41,7 @@ export const CASE_GULF_001 = {
   sellingPrice: baseline.pricePerUnitUsd,
   currency: "USD",
   moq: baseline.quantity,
-  paymentTerms: "UNRESOLVED: RFP says 90 days after delivery; referral note mentions 30% advance",
+  paymentTerms: "Not settled: the tender says 90 days after delivery; a referral note mentions 30% advance",
   paymentNote: "Context only · the payment contradiction is not used to rank a lever",
   evidence: "SYNTHETIC",
   knownCosts: { manufacturing: baseline.costsPerUnitUsd.goods, tradeAndProject: Math.round((baseline.costsPerUnitUsd.tradeLogistics + baseline.costsPerUnitUsd.dealSpecific + baseline.costsPerUnitUsd.contingency) * 100) / 100 },
@@ -63,8 +63,8 @@ export const CASE_GULF_001 = {
     fxShare: 1, // ASSUMPTION: goods cost is paid in a currency other than the quote currency
     timeline: { depositShare: 0.3, depositDay: 0, balanceDay: 45, otherCostDay: 60, deliveryDay: 75 }, // ASSUMPTION: schedule
     terms: {
-      A: { label: "RFP: payment 90 days after delivery", receipts: [{ share: 1, base: "delivery", offset: 90, late: true }] },
-      B: { label: "Referral note: 30% advance; timing of the 70% is UNKNOWN (assumed before shipment)", receipts: [{ share: 0.3, day: 0 }, { share: 0.7, day: 60, late: true }] },
+      A: { label: "Tender: payment 90 days after delivery", receipts: [{ share: 1, base: "delivery", offset: 90, late: true }] },
+      B: { label: "Referral note: 30% advance; timing of the other 70% unknown (assumed before shipment)", receipts: [{ share: 0.3, day: 0 }, { share: 0.7, day: 60, late: true }] },
       // First-order options a seller could propose. Schedules are ASSUMPTIONS the decision-maker can compare, not terms any buyer has agreed.
       C: { label: "Staged: 30% at order, 40% before shipment, 30% 30 days after delivery", receipts: [{ share: 0.3, day: 0 }, { share: 0.4, day: 60 }, { share: 0.3, base: "delivery", offset: 30, late: true }] },
       D: { label: "Letter of credit at sight: paid when shipping documents are accepted", lc: true, receipts: [{ share: 1, day: 62, late: true }] },

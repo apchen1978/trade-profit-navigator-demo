@@ -143,7 +143,7 @@
           ? { value: extraCost, label: tr('Trade + project'), note: `${currency} / ${unit}` }
           : { value: '?', label: tr('Export / freight'), note: tr('Unknown'), tone: 'unknown' });
         setChainNode('chain-third', connected
-          ? { value: '?', label: tr('Binding payment'), note: tr('UNRESOLVED'), tone: 'unknown' }
+          ? { value: '?', label: tr('Binding payment'), note: tr('Not settled'), tone: 'unknown' }
           : { value: '?', label: tr('Import / warehouse'), note: tr('Unknown'), tone: 'unknown' });
         setChainNode('chain-price', { value: caseData.sellingPrice, label: tr(caseData.sellingLabel ?? (connected ? 'Planning price' : 'Channel price')), note: `${currency} / ${unit}` });
         $('unit-contribution-label').textContent = tr(caseData.valuePool ? 'VALUE POOL PER UNIT' : 'ON PAPER, PER UNIT');

@@ -138,7 +138,7 @@ export const ZH = {
   "A small example first order: 30,000 boxes at USD 1.00 is USD 30,000 of revenue. All figures are example data, not a quote and not a real customer.": "一筆小的示範首單：30,000 個、每個 USD 1.00，營收 USD 30,000。所有數字都是示範資料，不是報價，也不是真實客戶。",
   "Buyer's request: payment 60 days after delivery": "買方要求：交貨後 60 天付款",
   "Buyer offers: 30% advance, 70% 30 days after delivery": "買方提議：預付 30%，交貨後 30 天付 70%",
-  "UNRESOLVED: RFP says 90 days after delivery; referral note mentions 30% advance": "還沒談定：招標文件寫交貨後 90 天付款；轉介紀錄提到 30% 預付",
+  "Not settled: the tender says 90 days after delivery; a referral note mentions 30% advance": "還沒談定：招標文件寫交貨後 90 天付款；轉介紀錄提到 30% 預付",
   "Context only · the payment contradiction is not used to rank a lever": "僅供參考 · 兩份文件說法不一，付款條件還沒談定",
   "Known trade + project cost": "已知的貿易與專案成本",
   "Known trade and project cost": "已知的貿易與專案成本",
@@ -154,10 +154,11 @@ export const ZH = {
   "Trade + project": "貿易 + 專案",
   "Binding payment": "具約束力的付款",
   "UNRESOLVED": "還沒談定",
+  "Not settled": "還沒談定",
 
   // payment terms scenarios
-  "RFP: payment 90 days after delivery": "招標文件：交貨後 90 天付款",
-  "Referral note: 30% advance; timing of the 70% is UNKNOWN (assumed before shipment)": "轉介紀錄：30% 預付；另外 70% 何時付還不知道（假設在出貨前）",
+  "Tender: payment 90 days after delivery": "招標文件：交貨後 90 天付款",
+  "Referral note: 30% advance; timing of the other 70% unknown (assumed before shipment)": "轉介紀錄：30% 預付；另外 70% 何時付還不知道（假設在出貨前）",
   "Staged: 30% at order, 40% before shipment, 30% 30 days after delivery": "分期：下單 30%、出貨前 40%、交貨後 30 天 30%",
   "Letter of credit at sight: paid when shipping documents are accepted": "信用狀即期：單據通過就付款",
   "Full prepayment before production": "投產前全額預付",

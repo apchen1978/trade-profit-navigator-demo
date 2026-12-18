@@ -14,7 +14,7 @@ export const GUIDE = {
     terms: [
       ["紙上毛利", "報價扣掉已知的貨款和運費，還沒算付款條件和風險。"],
       ["實拿", "再扣掉付款條件、資金成本、關稅這些之後，真正留下來的錢。"],
-      ["底線", "你最少要實拿多少，這筆才值得做。可以在「05」自己改。"],
+      ["底線", "你最少要實拿多少，這筆才值得做。可以在「04」下方自己改。"],
       ["未知", "還沒人確認的成本或條件。會標成「未知」，不會當成零。"],
     ],
     demo: "示範資料：案例和數字都是示範，不是真實客戶，也不是報價。",
@@ -36,7 +36,7 @@ export const GUIDE = {
     terms: [
       ["On paper", "The quote minus the known cost of goods and freight, before payment terms and risk."],
       ["Take-home", "What is really left after payment terms, funding cost and duty."],
-      ["Minimum", "The least you need to keep for the deal to be worth doing. You can change it in \"05\"."],
+      ["Minimum", "The least you need to keep for the deal to be worth doing. You can change it at the bottom of \"04\"."],
       ["Unknown", "A cost or term nobody has confirmed yet. It is marked unknown, never counted as zero."],
     ],
     demo: "Demo data: the case and its figures are examples, not a real client and not a quote.",
