@@ -19,7 +19,7 @@
     </nav>
     <main class="shell">
       <header class="topbar"><div><span class="eyebrow">PAUL'S TRADECRAFT · PROTOTYPE</span><h1>Trade Profit Navigator</h1></div><span class="status">DEMO / LOCAL ONLY</span><button class="lang-switch" id="lang-switch" type="button"></button></header>
-      <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>The quote shows a 25% margin—does it actually hold?</h2><p>Before committing, separate paper margin from real take-home: test freight, funding cost, import duty, and a buyer discount side by side.</p><button type="button" class="guide-reopen" id="guide-reopen"></button></div><div class="boundary"><strong>Not a promise of profit.</strong><span>It only shows what is left under each set of terms. Costs nobody has confirmed are marked unknown, never counted as zero.</span></div></section>
+      <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>The quote shows a 25% contribution margin—does it actually hold?</h2><p>Before committing, separate the contribution margin from what is left after the terms: test funding cost, import duty, and a buyer discount side by side.</p><button type="button" class="guide-reopen" id="guide-reopen"></button></div><div class="boundary"><strong>Not a promise of profit.</strong><span>It only shows what is left under each set of terms. Costs nobody has confirmed are marked unknown, never counted as zero.</span></div></section>
       <p class="case-switch"><a id="case-switch-link" href="?case=food-001"></a></p>
       <details class="gloss" id="gloss"><summary id="gloss-title"></summary><dl id="gloss-list"></dl></details>
       <section class="reality-strip panel" id="reality-strip" aria-label="Reality check" hidden>
@@ -33,14 +33,14 @@
         </div>
         <div class="reality-compare">
           <div class="reality-card reality-paper">
-            <span class="eyebrow">ON PAPER</span>
+            <span class="eyebrow">CONTRIBUTION MARGIN</span>
             <strong id="reality-paper-main">USD 36,000 (25%)</strong>
             <p id="reality-paper-sub">Planning price less known goods and trade costs, before payment terms, a buyer discount or paying the duty yourself.</p>
           </div>
           <div class="reality-card reality-net" id="reality-net-card">
-            <span class="eyebrow">TAKE-HOME, AFTER TERMS AND RISK</span>
+            <span class="eyebrow">ADJUSTED CONTRIBUTION MARGIN, AFTER TERMS AND RISK</span>
             <strong id="reality-net-main">—</strong>
-            <p id="reality-net-sub">Click a real trade concession below to see take-home margin and cash tied up move live.</p>
+            <p id="reality-net-sub">Click a real trade concession below to see the adjusted contribution margin and cash tied up move live.</p>
           </div>
         </div>
         <div class="preset-bar" role="group" aria-label="Quick trade stress tests">
@@ -56,7 +56,7 @@
       <nav class="flow" aria-label="Decision flow"><span>01 Trade case</span><i>→</i><span>02 Value chain</span><i>→</i><span>03 Profit levers</span><i>→</i><span>04 Landed economics</span><i>→</i><span>05 Decision</span></nav>
       <section class="workspace">
         <article class="panel case-panel"><div class="panel-kicker">01 · TRADE CASE</div><h3 id="case-title">Running shoe</h3><span id="case-label" class="tag">DEMO USD BASELINE / NOT VERIFIED</span><dl class="facts"><div><dt>Market</dt><dd id="case-market">Southeast Asia → international retail</dd></div><div><dt>Quantity</dt><dd><input id="quantity" type="number" aria-label="Quantity" inputmode="decimal" value="1000" min="1" /> <span id="unit-label">pairs</span></dd></div><div><dt id="purchase-label">Purchase price</dt><dd><input id="purchase" type="number" aria-label="Purchase price or goods cost" inputmode="decimal" value="18" min="0" /> <span id="purchase-unit">USD / pair</span></dd></div><div><dt id="selling-label">Channel price</dt><dd><input id="selling" type="number" aria-label="Selling or reference price" inputmode="decimal" value="110" min="0" /> <span id="selling-unit">USD / pair</span></dd></div><div id="extra-cost-row" hidden><dt id="extra-cost-label">Known trade + project cost</dt><dd><input id="extra-cost" type="number" aria-label="Known trade and project cost" inputmode="decimal" min="0" step="0.1" /> <span id="extra-cost-unit"></span></dd></div><div><dt>MOQ</dt><dd><input id="moq" type="number" aria-label="Minimum order quantity" inputmode="decimal" value="1000" min="1" /> <span id="moq-unit">pairs</span></dd></div><div><dt>Payment</dt><dd><span id="payment-terms">30% deposit / balance before shipment</span><small id="payment-note" class="field-note">Context only · not included in v0.1 calculations</small></dd></div></dl><p id="case-notice" class="connected-note" role="status" hidden></p><p id="connected-note" class="connected-note" hidden></p><div class="unknown-box"><strong>Still unknown</strong><span id="unknown-list">Freight, duties, warehousing, returns and achievable channel price.</span></div></article>
-        <article class="panel chain-panel"><div class="panel-kicker">02 · VALUE CHAIN</div><h3>Known economics, visible gaps</h3><div class="chain"><div id="chain-goods" class="chain-node known"><b>18</b><span>Manufacturing</span><small>DEMO USD</small></div><div class="chain-line"></div><div id="chain-middle" class="chain-node unknown"><b>?</b><span>Export / freight</span><small>Unknown</small></div><div class="chain-line"></div><div id="chain-third" class="chain-node unknown"><b>?</b><span>Import / warehouse</span><small>Unknown</small></div><div class="chain-line"></div><div id="chain-price" class="chain-node known"><b>110</b><span>Channel price</span><small>DEMO USD</small></div></div><div class="economics"><span id="unit-contribution-label">ON PAPER, PER UNIT</span><strong id="unit-contribution">USD 92</strong><small id="unit-contribution-note">Known price less known manufacturing cost. Not landed profit.</small></div><div class="economics"><span id="total-contribution-label">ON PAPER, TOTAL</span><strong id="total-contribution">USD 92,000</strong><small id="total-contribution-note">Trade costs and commercial feasibility remain outside this figure.</small></div></article>
+        <article class="panel chain-panel"><div class="panel-kicker">02 · VALUE CHAIN</div><h3>Known economics, visible gaps</h3><div class="chain"><div id="chain-goods" class="chain-node known"><b>18</b><span>Manufacturing</span><small>DEMO USD</small></div><div class="chain-line"></div><div id="chain-middle" class="chain-node unknown"><b>?</b><span>Export / freight</span><small>Unknown</small></div><div class="chain-line"></div><div id="chain-third" class="chain-node unknown"><b>?</b><span>Import / warehouse</span><small>Unknown</small></div><div class="chain-line"></div><div id="chain-price" class="chain-node known"><b>110</b><span>Channel price</span><small>DEMO USD</small></div></div><div class="economics"><span id="unit-contribution-label">CONTRIBUTION MARGIN PER UNIT</span><strong id="unit-contribution">USD 92</strong><small id="unit-contribution-note">Known price less known manufacturing cost. Not landed profit.</small></div><div class="economics"><span id="total-contribution-label">CONTRIBUTION MARGIN, TOTAL</span><strong id="total-contribution">USD 92,000</strong><small id="total-contribution-note">Trade costs and commercial feasibility remain outside this figure.</small></div></article>
         <article class="panel navigator-panel"><div class="panel-kicker">03 · PROFIT NAVIGATOR</div><h3>Top profit levers</h3><p class="muted">The smallest credible move comes first. No lever is a recommendation until its evidence is tested.</p><div id="lever-list"></div></article>
       </section>
       <section id="landed" class="landed panel" aria-labelledby="landed-title" hidden>
@@ -69,7 +69,7 @@
           <div class="landed-col"><h4>Payment terms and import duty</h4><div id="landed-terms"></div><div id="landed-duty"></div></div>
         </div>
         <div class="landed-fields">
-          <label>Your minimum take-home (USD)<input id="min-contribution" type="number" min="0" value="28800" inputmode="decimal" /></label>
+          <label>Your minimum contribution margin (USD)<input id="min-contribution" type="number" min="0" value="28800" inputmode="decimal" /></label>
           <label>Cost of capital (% per year)<input id="capital" type="number" min="0" value="8" inputmode="decimal" /></label>
           <label>Import duty rate (%)<input id="duty-rate" type="number" min="0" value="5" inputmode="decimal" /></label>
           <label>Who pays import duty<select id="duty-bearer"><option value="BUYER">Buyer (CIF / DAP quote)</option><option value="SELLER">Seller (import duty only; not a full DDP quote)</option></select></label>
@@ -146,8 +146,8 @@
           ? { value: '?', label: tr('Binding payment'), note: tr('Not settled'), tone: 'unknown' }
           : { value: '?', label: tr('Import / warehouse'), note: tr('Unknown'), tone: 'unknown' });
         setChainNode('chain-price', { value: caseData.sellingPrice, label: tr(caseData.sellingLabel ?? (connected ? 'Planning price' : 'Channel price')), note: `${currency} / ${unit}` });
-        $('unit-contribution-label').textContent = tr(caseData.valuePool ? 'VALUE POOL PER UNIT' : 'ON PAPER, PER UNIT');
-        $('total-contribution-label').textContent = tr(caseData.valuePool ? 'VALUE POOL, TOTAL' : 'ON PAPER, TOTAL');
+        $('unit-contribution-label').textContent = tr(caseData.valuePool ? 'VALUE POOL PER UNIT' : 'CONTRIBUTION MARGIN PER UNIT');
+        $('total-contribution-label').textContent = tr(caseData.valuePool ? 'VALUE POOL, TOTAL' : 'CONTRIBUTION MARGIN, TOTAL');
         $('unit-contribution-note').textContent = tr(caseData.valuePoolNote ?? caseData.unitContributionNote ?? (connected
           ? 'Planning price less known goods, trade, and project cost per unit. It does not resolve payment terms.'
           : 'Known price less known manufacturing cost. Not landed profit.'));
@@ -288,7 +288,7 @@
           const note = row.id === 'duty' && row.perUnit === 0 ? `<em>${esc(S.paidByBuyer)}</em>` : '';
           return `<div class="stack-row"><span>${esc(tr(row.label))} <b class="src ${row.source === 'ASSUMPTION' ? 'assumed' : ''}">${esc(tr(row.source))}</b>${note}</span><i style="--w:${share.toFixed(1)}%"></i><strong>${esc(money2(row.perUnit))}</strong></div>`;
         }).join('')
-          + `<div class="stack-row net"><span>${esc(tr('Take-home per unit'))}</span><i style="--w:${Math.max(0, Math.min(100, (base.netPerUnit / base.price) * 100)).toFixed(1)}%"></i><strong>${esc(money2(base.netPerUnit))}</strong></div>`
+          + `<div class="stack-row net"><span>${esc(tr('Adjusted contribution margin per unit'))}</span><i style="--w:${Math.max(0, Math.min(100, (base.netPerUnit / base.price) * 100)).toFixed(1)}%"></i><strong>${esc(money2(base.netPerUnit))}</strong></div>`
           + `<p class="stack-total">${esc(S.totalOn(money(base.net), money(base.revenue)))}</p>`;
 
         const ordered = [...sens.rows].sort((a, b) => (a.cushion.reachable ? a.cushion.k : Infinity) - (b.cushion.reachable ? b.cushion.k : Infinity));
@@ -415,8 +415,8 @@
       // ---- Light-tech step 1: settings live in the URL, and a live result strip. ----
       // Presentation only: no number, label or calculation is changed.
       const L = {
-        zh: { result: '即時結果', net: '實拿', margin: '佔售價', known: '紙上毛利合計', above: '高於底線', below: '低於底線', copied: '已複製試算摘要', copyFail: '複製失敗（請手動選取）' },
-        en: { result: 'LIVE RESULT', net: 'Take-home', margin: 'of price', known: 'On paper, total', above: 'above your minimum', below: 'below your minimum', copied: 'Summary copied', copyFail: 'Copy blocked by browser' },
+        zh: { result: '即時結果', net: '調整後邊際貢獻', margin: '佔售價', known: '邊際貢獻合計', above: '高於底線', below: '低於底線', copied: '已複製試算摘要', copyFail: '複製失敗（請手動選取）' },
+        en: { result: 'LIVE RESULT', net: 'Adjusted contribution margin', margin: 'of price', known: 'Contribution margin, total', above: 'above your minimum', below: 'below your minimum', copied: 'Summary copied', copyFail: 'Copy blocked by browser' },
       };
       const STATE_INPUTS = { q: 'quantity', p: 'purchase', s: 'selling', tc: 'extra-cost', m: 'moq', mc: 'min-contribution', cc: 'capital', dr: 'duty-rate', lf: 'lc-fee' };
       const STATE_SELECTS = { db: 'duty-bearer', t: 'terms' };

@@ -18,15 +18,15 @@ test('Chinese guide has no English labels in it', () => {
   for (const text of flat(GUIDE.zh)) assert.doesNotMatch(text, /[A-Z]{3,}/, text);
 });
 
-test('the two profit words in the guide are the ones the page uses', () => {
+test('the profit words in the guide are the ones the page uses', () => {
   const zh = JSON.stringify(Object.values(ZH));
-  for (const word of ['紙上毛利', '實拿', '底線']) assert.ok(zh.includes(word), word);
-  assert.ok(SENTENCES.zh.glossItems.some(([t]) => t === '紙上毛利'));
+  for (const word of ['邊際貢獻', '調整後邊際貢獻', '底線']) assert.ok(zh.includes(word), word);
+  assert.ok(SENTENCES.zh.glossItems.some(([t]) => t === '邊際貢獻'));
 });
 
 test('Chinese page text no longer shows retired labels', () => {
   const zhText = JSON.stringify(Object.values(ZH)) + JSON.stringify(SENTENCES.zh, (k, v) => (typeof v === 'function' ? v.toString() : v));
-  for (const retired of ['UNKNOWN', 'HYPOTHESIS', 'PUBLIC_CLAIM', '淨貢獻', '已知可賺', '規劃毛利', '最低要求']) {
+  for (const retired of ['UNKNOWN', 'HYPOTHESIS', 'PUBLIC_CLAIM', '淨貢獻', '已知可賺', '規劃毛利', '最低要求', '紙上毛利', '實拿']) {
     assert.ok(!zhText.includes(retired), `still contains ${retired}`);
   }
 });

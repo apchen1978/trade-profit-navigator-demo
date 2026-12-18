@@ -48,7 +48,7 @@ export const CASE_GULF_001 = {
   extraCostLabel: "Known trade + project cost",
   connectionNote: "Shared planning basis with the Commercial Decision Desk Gulf Coast Hospitality sample: 12,000 metres (one metre = one metre of finished width, excluding on-site installation) × USD 12 CIF, with USD 6.60 goods cost and USD 2.40 known trade/project/reserve cost per metre. The USD 6.60 goods cost is a demo assumption, not a supplier quote. The released volume and binding payment terms remain unresolved.",
   economicsBoundary: "KNOWN DECISION DESK PLANNING COSTS · RELEASED VOLUME AND BINDING PAYMENT TERMS REMAIN UNKNOWN",
-  totalContributionNote: "Matches the decision desk planning figure. Funding cost from the unresolved payment terms is not deducted yet; the take-home above does that.",
+  totalContributionNote: "Matches the decision desk planning figure. Funding cost from the unresolved payment terms is not deducted yet; the adjusted contribution margin above does that.",
   // Landed-economics basis. tradeCost, dealCost, contingency and the minimum come
   // from the canonical demo case (USD 12,600 / 10,800 / 5,400;
   // fixed minimum USD 28,800). Everything marked ASSUMPTION is illustrative and editable.
@@ -97,7 +97,7 @@ export const CASE_FOOD_001 = {
   extraCostLabel: "Known freight + documents cost",
   connectionNote: "A small example first order: 30,000 boxes at USD 1.00 is USD 30,000 of revenue. All figures are example data, not a quote and not a real customer.",
   economicsBoundary: "EXAMPLE FIGURES · PAYMENT TERMS AND CERTIFICATES REMAIN UNCONFIRMED",
-  totalContributionNote: "Example margin before payment terms, funding cost and duty are taken into account.",
+  totalContributionNote: "Example contribution margin before payment terms, funding cost and duty are taken into account.",
   landed: {
     tradeCost: 0.07, // ASSUMPTION: freight to the buyer's port
     dealCost: 0.04, // ASSUMPTION: documents, testing and sampling
