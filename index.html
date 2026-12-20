@@ -6,8 +6,20 @@
     <link rel="icon" href="data:," />
     <style>.workspace,.panel,.owner-strip{min-width:0}</style>
     <title>Trade Profit Navigator · Evidence-aware value capture</title>
-    <link rel="stylesheet" href="styles.css?v=0.3.0" />
-  </head>
+    <link rel="stylesheet" href="styles.css?v=5db7be843f28" />
+  <script type="importmap">{
+  "imports": {
+    "./navigator.js": "./navigator.js?v=288e20f8360a",
+    "./cases.js": "./cases.js?v=bcdba6df73c7",
+    "./cases/gulf-hospitality-baseline.js": "./cases/gulf-hospitality-baseline.js?v=b62c212656aa",
+    "./pack.js": "./pack.js?v=009484ab01e2",
+    "./landed.js": "./landed.js?v=5133b0fc1c2e",
+    "./i18n.js": "./i18n.js?v=b8d3d775473c",
+    "./guide.js": "./guide.js?v=851fe0140308",
+    "./guide-copy.js": "./guide-copy.js?v=c1fcb9d64183"
+  }
+}</script>
+</head>
   <body>
     <nav class="portfolio-nav" aria-label="Portfolio navigation">
       <a href="https://paulstradecraft.com/?lang=en#trade-profit-navigator">← Back to portfolio</a>
@@ -92,10 +104,10 @@
       <footer>Trade Profit Navigator v0.1 · Demo teaching case · Not real customer data · No closing probability · Decisions stay with people.</footer>
     </main>
     <script type="module">
-      import { calculateCase, calculateLevers, formatMoney, parseInput, resolveCase } from './navigator.js?v=0.7.0';
-      import { SHOCKS, calculateLanded, compareTerms, letterOfCreditCashNote, sensitivity } from './landed.js?v=0.6.0';
-      import { ZH, LEVER_ZH, SENTENCES, makeTr } from './i18n.js?v=0.2.0';
-      import { setupGuide } from './guide.js?v=0.1.0';
+      import { calculateCase, calculateLevers, formatMoney, parseInput, resolveCase } from './navigator.js';
+      import { SHOCKS, calculateLanded, compareTerms, letterOfCreditCashNote, sensitivity } from './landed.js';
+      import { ZH, LEVER_ZH, SENTENCES, makeTr } from './i18n.js';
+      import { setupGuide } from './guide.js';
       const $ = (id) => document.getElementById(id);
       const resolvedCase = resolveCase(window.location.search);
       const activeCase = resolvedCase.case;
@@ -163,23 +175,26 @@
       const FIELDS = [
         { id: 'quantity', label: 'Quantity', opts: {} },
         { id: 'purchase', label: 'Purchase price', opts: { allowZero: true } },
-        { id: 'selling', label: 'Selling price', opts: { allowZero: true } },
+        { id: 'selling', label: 'Selling price', opts: {} },
         { id: 'moq', label: 'MOQ', opts: {} },
       ];
 
 
       let lastSummary = null;
-      const money = (value) => { const text = formatMoney(value, activeCase.currency); return text === 'UNKNOWN' ? (lang === 'zh' ? '未知' : 'Unknown') : text; };
+      const money = (value) => { if (Number.isFinite(value) && value !== 0 && Math.abs(value) < 1) return money2(value); const text = formatMoney(value, activeCase.currency); return text === 'UNKNOWN' ? (lang === 'zh' ? '未知' : 'Unknown') : text; };
       const money2 = (value) => `${activeCase.currency} ${value.toFixed(2)}`;
       const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const decimals = (unit) => (unit === ' days' ? 0 : 1);
 
       const hasExtraCost = () => Number.isFinite(activeCase.knownCosts?.tradeAndProject);
+      const atMinimum = () => lang === 'zh' ? '剛好達到底線' : 'Exactly at the minimum';
+      const missingCost = () => lang === 'zh' ? '請補齊貿易與專案成本。若確認沒有費用，請填 0。' : 'Enter trade and project costs. Use 0 only if confirmed.';
       function scaledLandedCosts(extraVal) {
         const l = activeCase.landed;
         if (!l) return {};
         const baseTotal = activeCase.knownCosts?.tradeAndProject;
-        if (!Number.isFinite(extraVal) || !Number.isFinite(baseTotal) || baseTotal <= 0) {
+        if (hasExtraCost() && !Number.isFinite(extraVal)) return { tradeCost: null };
+        if (!Number.isFinite(baseTotal) || baseTotal <= 0) {
           return { tradeCost: l.tradeCost, dealCost: l.dealCost, contingency: l.contingency };
         }
         if (extraVal === baseTotal) {
@@ -216,7 +231,7 @@
         strip.hidden = !activeCase.landed;
         if (!activeCase.landed) return;
         const unit = tr(activeCase.unit);
-        const rawMargin = Number.isFinite(parsed.selling) && Number.isFinite(parsed.purchase) && Number.isFinite(parsed.quantity)
+        const rawMargin = (!hasExtraCost() || Number.isFinite(parsed.extraCost)) && Number.isFinite(parsed.selling) && Number.isFinite(parsed.purchase) && Number.isFinite(parsed.quantity)
           ? (parsed.selling - parsed.purchase - (Number.isFinite(parsed.extraCost) ? parsed.extraCost : 0)) * parsed.quantity
           : NaN;
         const rawPct = Number.isFinite(rawMargin) && parsed.selling > 0 && parsed.quantity > 0
@@ -229,14 +244,19 @@
         $('reality-case').textContent = Number.isFinite(parsed.quantity) && Number.isFinite(parsed.selling)
           ? S.caseLine(tr(activeCase.product), parsed.quantity.toLocaleString('en-US'), unit, `${unitPriceLabel}/${singularUnit}`, money(parsed.quantity * parsed.selling))
           : '';
+        $('reality-paper-main').textContent = S.unknownShort;
         if (Number.isFinite(rawMargin)) {
           $('reality-paper-main').textContent = S.paperMarginMain(money(rawMargin), Number.isFinite(rawPct) ? rawPct.toFixed(1) : '–', unitPriceLabel, singularUnit);
         }
         const netCard = $('reality-net-card');
         const verdictEl = $('reality-verdict'); if (verdictEl) verdictEl.textContent = '';
-        if (!base || !base.known) {
+        $('reality-bars').hidden = !base?.known;
+        if (!base?.known) {
+          for (const id of ['bar-paper-label','bar-net-label','bar-legend']) $(id).textContent = '';
+          verdictEl.textContent = base?.reason || S.unknownHeadline;
+          verdictEl.classList.remove('is-breach');
           $('reality-net-main').textContent = S.unknownShort;
-          $('reality-net-sub').textContent = S.unknownHeadline;
+          $('reality-net-sub').textContent = base?.reason || S.unknownHeadline;
           netCard?.classList.remove('is-breach', 'is-ok');
           return;
         }
@@ -256,17 +276,18 @@
           $('reality-net-card')?.classList.add('has-bars');
         }
         if (verdictEl && base.minimum !== null && base.minimum !== undefined) {
-          verdictEl.textContent = breach ? S.verdictBreach(money(-base.headroom)) : S.verdictOk(money(base.headroom));
+          verdictEl.textContent = base.headroom === 0 ? atMinimum() : breach ? S.verdictBreach(money(-base.headroom)) : S.verdictOk(money(base.headroom));
+          if (parsed.quantity < parsed.moq) verdictEl.textContent += ' ' + S.moqCheck;
           verdictEl.classList.toggle('is-breach', breach);
         }
-        $('reality-net-main').textContent = S.realNetMain(money(base.net), base.marginPct.toFixed(1), base.minimum === null ? null : (breach ? S.realBelow(money(-base.headroom)) : S.realAbove(money(base.headroom))));
+        $('reality-net-main').textContent = S.realNetMain(money(base.net), base.marginPct.toFixed(1), base.minimum === null ? null : (base.headroom === 0 ? atMinimum() : breach ? S.realBelow(money(-base.headroom)) : S.realAbove(money(base.headroom))));
         $('reality-net-sub').textContent = activeTerm
           ? S.realNetSub(money(activeTerm.financingTotal), money(activeTerm.peakFunding), base.lcFeeUnknown)
           : S.unknownHeadline;
       }
 
       // A read-only shock to the current quote, including its negotiated terms.
-      function renderOffer(cfg, base) {
+      function renderOffer(cfg, base, parsed) {
         const zh = lang === 'zh';
         $('offer').hidden = false;
         $('offer-title').textContent = zh ? '客戶要折 5%，你還敢答應嗎？' : 'Can you afford to give the buyer 5% off?';
@@ -275,8 +296,8 @@
         const box = $('offer-result');
         if (box.hidden) return;
         const after = calculateLanded(cfg, { priceMult: 0.95 });
-        if (!base.known || !after.known || after.lcFeeUnknown) {
-          box.textContent = zh ? '先補齊下方報價與費用，再判斷能否折價。' : 'Complete the quote and fees below before deciding.';
+        if (!base.known || !after.known) {
+          box.textContent = base.reason || S.unknownHeadline;
           return;
         }
         const unit = value => value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
@@ -284,7 +305,8 @@
         const result = gap == null ? (zh ? '尚未設定底線' : 'No minimum set')
           : gap === 0 ? (zh ? '剛好達到底線' : 'Exactly at the minimum')
           : (gap < 0 ? (zh ? '低於底線 ' : 'Below minimum by ') : (zh ? '高於底線 ' : 'Above minimum by ')) + money(Math.abs(gap));
-        const next = gap == null ? (zh ? '先設定最低可接受金額。' : 'Set a minimum first.')
+        const next = parsed.quantity < parsed.moq ? S.moqCheck
+          : gap == null ? (zh ? '先設定最低可接受金額。' : 'Set a minimum first.')
           : gap < 0 ? (zh ? '先別答應。試談較小折幅，或要求更早付款後重算。' : 'Hold off. Counter with a smaller discount or earlier payment and recalculate.')
           : (zh ? '仍守住底線。回覆前再確認成本與收款條件。' : 'The minimum holds. Check costs and payment terms before replying.');
         box.innerHTML = `<div><span>${zh ? '單價' : 'Unit price'}</span><strong>${cfg.quantity.toLocaleString('en-US')} × ${activeCase.currency} ${unit(base.price)} → ${unit(after.price)}</strong></div>
@@ -309,11 +331,14 @@
         if (!activeCase.landed) { lastSummary = null; updateRealityStrip(parsed, null, null); return; }
         const cfg = landedConfig(parsed);
         const base = calculateLanded(cfg);
-        renderOffer(cfg, base);
-        lastSummary = base.known ? { kind: 'landed', net: base.net, marginPct: base.marginPct, minimum: base.minimum, below: base.belowMinimum } : null;
+        if (!base.known) {
+          base.reason = base.lcFeeUnknown ? S.lcEnter : hasExtraCost() && parsed.extraCost === null ? missingCost() : S.unknownHeadline;
+        }
+        renderOffer(cfg, base, parsed);
+        lastSummary = base.known ? { kind: 'landed', net: base.net, marginPct: base.marginPct, minimum: base.minimum, gap: base.headroom, below: base.belowMinimum, exact: base.headroom === 0, belowMOQ: parsed.quantity < parsed.moq } : {kind: 'pending', reason: base.reason};
         if (!base.known) {
           updateRealityStrip(parsed, base, null);
-          $('landed-headline').textContent = S.unknownHeadline;
+          $('landed-headline').textContent = base.reason;
           ['landed-stack', 'landed-sens', 'landed-terms', 'landed-duty'].forEach((id) => { $(id).innerHTML = ''; });
           $('landed-weakest').textContent = '';
           $('reality-weakest').hidden = true;
@@ -325,8 +350,8 @@
         const min = base.minimum;
         const stop = lang === 'zh' ? '。' : '.';
         $('landed-headline').innerHTML = S.keeps(esc(money(base.net)), base.marginPct.toFixed(1))
-          + (min === null ? stop : !base.belowMinimum ? S.above(esc(money(base.headroom)), esc(money(min))) : S.below(esc(money(-base.headroom)), esc(money(min))))
-          + (base.lcFeeUnknown ? S.lcMissing : '');
+          + (min === null ? stop : base.headroom === 0 ? ' · ' + atMinimum() + stop : !base.belowMinimum ? S.above(esc(money(base.headroom)), esc(money(min))) : S.below(esc(money(-base.headroom)), esc(money(min))))
+          + (parsed.quantity < parsed.moq ? ' ' + esc(S.moqCheck) : '');
 
         $('landed-stack').innerHTML = base.stack.map((row) => {
           const share = base.price > 0 ? Math.min(100, (row.perUnit / base.price) * 100) : 0;
@@ -343,13 +368,13 @@
           const impact = row.deltaNet === 0 && row.buyerLandedShiftPct !== 0
             ? S.hitsBuyer(row.buyerLandedShiftPct > 0 ? '+' : '', row.buyerLandedShiftPct.toFixed(1))
             : money(row.deltaNet);
-          const breaks = row.cushion.alreadyBreached ? S.alreadyBelow : row.cushion.reachable ? S.breachedAt(row.cushion.magnitude.toFixed(decimals(row.cushion.unit)), tr(row.cushion.unit)) : S.cannotReach;
+          const breaks = min === null ? S.unknownShort : row.cushion.alreadyBreached ? S.alreadyBelow : row.cushion.reachable ? S.breachedAt(row.cushion.magnitude.toFixed(decimals(row.cushion.unit)), tr(row.cushion.unit)) : S.cannotReach;
           return `<div class="sens-row ${row.breachesMinimum ? 'breach' : ''}"><span>${esc(tr(row.label))} ${esc(magnitudeOf(row.id))}</span><i style="--w:${((Math.abs(row.deltaNet) / worst) * 100).toFixed(1)}%"></i><strong>${esc(impact)}</strong><small>${esc(breaks)}</small></div>`;
         }).join('');
         const w = sens.weakest;
         $('landed-weakest').innerHTML = w
           ? S.weakest(esc(lang === 'zh' ? tr(w.label) : tr(w.label).toLowerCase()), esc(w.cushion.magnitude.toFixed(decimals(w.cushion.unit))), esc(tr(w.cushion.unit)), esc(magnitudeOf(w.id)), w.cushion.k.toFixed(1), w.id)
-          : (base.headroom !== null && base.headroom < 0 ? S.belowBefore : S.noSingle);
+          : (base.headroom === null ? S.unknownShort : base.headroom < 0 ? S.belowBefore : S.noSingle);
         // The weakest link is the page's most useful line, so it also sits in the summary at the top.
         $('reality-weakest-text').innerHTML = $('landed-weakest').innerHTML;
         $('reality-why').textContent = S.seeWhy;
@@ -365,7 +390,7 @@
         const toDdp = cfg.dutyBearer === 'BUYER';
         const flipped = calculateLanded({ ...cfg, dutyBearer: toDdp ? 'SELLER' : 'BUYER' });
         $('landed-duty').innerHTML = `<p class="landed-insight">${toDdp ? S.dutyBuyer(esc(money2(base.buyerLandedPerUnit))) : esc(S.dutySeller)} ${toDdp ? S.quoteDdp : S.quoteCif}${S.wouldGive(esc(money(flipped.net)))}`
-          + (min === null ? stop : flipped.belowMinimum ? S.belowMinBy(esc(money(min - flipped.net)), esc(money(min))) : S.stillAbove) + '</p>';
+          + (min === null ? stop : flipped.headroom === 0 ? " · " + atMinimum() + stop : flipped.belowMinimum ? S.belowMinBy(esc(money(-flipped.headroom)), esc(money(min))) : S.stillAbove) + '</p>';
       }
 
       function fillLandedFields() {
@@ -407,10 +432,11 @@
           const chainMiddle = $('chain-middle');
           if (chainMiddle) chainMiddle.querySelector('b').textContent = parsed.extraCost === null ? '?' : parsed.extraCost;
         }
-        if (parsed.purchase !== null) $('chain-goods')?.querySelector('b')?.replaceChildren(document.createTextNode(String(parsed.purchase)));
-        if (parsed.selling !== null) $('chain-price')?.querySelector('b')?.replaceChildren(document.createTextNode(String(parsed.selling)));
+        $('chain-goods')?.querySelector('b')?.replaceChildren(String(parsed.purchase ?? '?'));
+        $('chain-price')?.querySelector('b')?.replaceChildren(String(parsed.selling ?? '?'));
         const input = { ...activeCase, quantity: parsed.quantity, purchasePrice: parsed.purchase, sellingPrice: parsed.selling, moq: parsed.moq, knownCosts };
         const result = calculateCase(input);
+        $('copy-status').textContent = '';
         const casePanel = document.querySelector('.case-panel');
         let moqWarning = $('moq-warning');
         if (!moqWarning) {
@@ -468,7 +494,7 @@
         const url = new URL(window.location.href);
         for (const [k, id] of Object.entries({ ...STATE_INPUTS, ...STATE_SELECTS })) {
           const el = $(id);
-          if (!el || el.value === '') url.searchParams.delete(k);
+          if (!el) url.searchParams.delete(k);
           else url.searchParams.set(k, el.value);
         }
         history.replaceState(null, '', url);
@@ -496,10 +522,14 @@
         const main = $('live-main');
         const flag = $('live-flag');
         let text;
-        if (lastSummary.kind === 'landed') {
+        if (lastSummary.kind === 'pending') {
+          text = lastSummary.reason;
+          flag.textContent = '';
+        } else if (lastSummary.kind === 'landed') {
           text = `${t.net} ${money(lastSummary.net)} · ${Number.isFinite(lastSummary.marginPct) ? lastSummary.marginPct.toFixed(1) : '–'}% ${t.margin}`;
-          if (lastSummary.minimum === null || lastSummary.below === null) flag.textContent = '';
-          else { flag.textContent = lastSummary.below ? t.below : t.above; flag.className = 'live-flag' + (lastSummary.below ? ' low' : ''); }
+          if (lastSummary.belowMOQ) { flag.textContent = lang === 'zh' ? '未達最低訂量' : 'Below MOQ'; flag.className = 'live-flag low'; }
+          else if (lastSummary.minimum === null || lastSummary.below === null) flag.textContent = '';
+          else { flag.textContent = lastSummary.exact ? atMinimum() : (lastSummary.below ? t.below : t.above) + (Math.abs(lastSummary.gap) < 1 ? ' ' + money2(Math.abs(lastSummary.gap)) : ''); flag.className = 'live-flag' + (lastSummary.below ? ' low' : ''); }
         } else {
           text = `${t.known} ${money(lastSummary.total)}`;
           flag.textContent = '';

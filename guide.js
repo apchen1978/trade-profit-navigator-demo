@@ -1,4 +1,4 @@
-import { GUIDE } from './guide-copy.js?v=0.1.0';
+import { GUIDE } from './guide-copy.js';
 
 // Opens once per browser tab session; a reload does not show it again. ?guide=0 skips it
 // (used for screenshots and links that should land straight on the numbers).

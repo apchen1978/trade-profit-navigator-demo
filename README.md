@@ -23,3 +23,7 @@ adjusted figure. Neither is net profit (淨利): overhead and tax are not deduct
 ```
 node --test
 ```
+
+## Static asset versions
+
+After editing local JS or CSS, run `node asset-versions.test.mjs --write` and commit the updated HTML alongside the changes. Run `node --test asset-versions.test.mjs` to detect stale content versions. GitHub Pages serves the checked-in HTML directly. The import maps cover the current static relative imports, with LF-normalized hashes. Existing cached HTML can remain until its own expiry.
