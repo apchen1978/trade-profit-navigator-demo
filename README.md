@@ -11,9 +11,7 @@ the contribution margin on an order, and which change to test first.
 
 ## First-visit guide
 
-A short guide (`guide.js`, copy in `guide-copy.js`) opens on the first visit in a browser
-tab and does not open again on reload. The "First time here?" button under the intro
-reopens it. Add `?guide=0` to skip it, for example for screenshots.
+The guide is available under the intro. It opens automatically on a first visit only for the shoe case unless ?guide=0 is set. The 5% test compares against the current quote without rewriting the inputs, saved URL or summary.
 
 Profit words follow Taiwan accounting usage: **contribution margin** (邊際貢獻: price less goods,
 freight and deal costs, before payment terms and risk) and **adjusted contribution margin**
