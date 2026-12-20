@@ -142,3 +142,5 @@
 #offer-result div{display:flex;gap:4px 16px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding:7px 0}
 #offer-result p{margin:5px 0}
 #offer-result b{display:block;margin-top:10px;color:#874421}
+
+.reality-bars[hidden]{display:none}

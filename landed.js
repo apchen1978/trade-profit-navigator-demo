@@ -101,13 +101,15 @@ export function calculateLanded(cfg, ov = {}) {
   // Letter-of-credit bank fees are the decision-maker's input. Blank stays UNKNOWN and is never counted as zero cost.
   const lc = cfg.terms[termsKey].lc === true;
   const lcFeeUnknown = lc && !finite(cfg.lcFeePct);
-  if (lc && !lcFeeUnknown) stack.push({ id: "lcFee", label: "Letter-of-credit bank fees", perUnit: price * cfg.lcFeePct, source: "YOUR INPUT" });
+  if (lcFeeUnknown) return { known: false, lcFeeUnknown, financing: fin, net: null, belowMinimum: null };
+  if (lc) stack.push({ id: "lcFee", label: "Letter-of-credit bank fees", perUnit: price * cfg.lcFeePct, source: "YOUR INPUT" });
   for (const row of stack) row.total = row.perUnit * q;
   const costPerUnit = stack.reduce((sum, row) => sum + row.perUnit, 0);
   const netPerUnit = price - costPerUnit;
   const net = netPerUnit * q;
   const buyerDuty = cfg.dutyBearer === "BUYER" ? price * (cfg.dutyRate + (ov.dutyRateAdd ?? 0)) : 0;
   const min = finite(cfg.minimumContribution) ? cfg.minimumContribution : null;
+  const headroom = min === null ? null : (Math.round(net * 100) - Math.round(min * 100)) / 100;
   return {
     known: true,
     price,
@@ -118,8 +120,8 @@ export function calculateLanded(cfg, ov = {}) {
     net,
     marginPct: price > 0 ? (netPerUnit / price) * 100 : null,
     minimum: min,
-    headroom: min === null ? null : net - min,
-    belowMinimum: min === null ? null : net < min,
+    headroom,
+    belowMinimum: headroom === null ? null : headroom < 0,
     financing: fin,
     lcFeeUnknown,
     buyerLandedPerUnit: price + buyerDuty,
@@ -144,7 +146,7 @@ export function sensitivity(cfg, pack = DEFAULT_PACK) {
       deltaNet: shocked.net - base.net,
       buyerLandedShiftPct: buyerShift,
       netAfter: shocked.net,
-      breachesMinimum: base.minimum === null ? null : shocked.net < base.minimum,
+      breachesMinimum: shocked.belowMinimum,
       cushion: cushion(cfg, shock, base),
     };
   });
