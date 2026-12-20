@@ -133,3 +133,12 @@
 .guide-start{margin-top:18px;width:100%;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--forest);border:0;padding:11px;cursor:pointer}
 .guide-close{position:absolute;top:12px;right:14px;font-size:24px;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:4px}
 @media(max-width:520px){.guide{padding:22px 18px 18px}.guide h2{font-size:21px}.guide-terms div{grid-template-columns:1fr;gap:0}}
+
+#offer{margin-top:16px;border-top:4px solid var(--amber);padding:clamp(16px,3vw,28px)}
+#offer h2{font-size:clamp(21px,3vw,30px);line-height:1.25;margin:8px 0 14px}
+#offer button{font:inherit;font-weight:bold;min-height:44px;border:1px solid var(--forest);background:var(--forest);color:white;padding:8px 14px;border-radius:9px;cursor:pointer}
+#offer #undo-offer{background:transparent;color:var(--forest)}
+#offer-result{margin-top:14px;font-size:15px}
+#offer-result div{display:flex;gap:4px 16px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding:7px 0}
+#offer-result p{margin:5px 0}
+#offer-result b{display:block;margin-top:10px;color:#874421}

@@ -6,7 +6,7 @@
     <link rel="icon" href="data:," />
     <style>.workspace,.panel,.owner-strip{min-width:0}</style>
     <title>Trade Profit Navigator · Evidence-aware value capture</title>
-    <link rel="stylesheet" href="styles.css?v=0.2.0" />
+    <link rel="stylesheet" href="styles.css?v=0.3.0" />
   </head>
   <body>
     <nav class="portfolio-nav" aria-label="Portfolio navigation">
@@ -19,6 +19,13 @@
     </nav>
     <main class="shell">
       <header class="topbar"><div><span class="eyebrow">PAUL'S TRADECRAFT · PROTOTYPE</span><h1>Trade Profit Navigator</h1></div><span class="status">DEMO / LOCAL ONLY</span><button class="lang-switch" id="lang-switch" type="button"></button></header>
+      <section id="offer" class="panel" hidden aria-labelledby="offer-title">
+        <span id="offer-note" class="eyebrow"></span>
+        <h2 id="offer-title"></h2>
+        <button type="button" id="try-offer" data-preset="disc5" aria-controls="offer-result" aria-expanded="false">Buyer asks 5% off</button>
+        <button type="button" id="undo-offer" hidden></button>
+        <div id="offer-result" role="status" hidden></div>
+      </section>
       <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>The quote shows a 25% contribution margin—does it actually hold?</h2><p>Before committing, separate the contribution margin from what is left after the terms: test funding cost, import duty, and a buyer discount side by side.</p><button type="button" class="guide-reopen" id="guide-reopen"></button></div><div class="boundary"><strong>Not a promise of profit.</strong><span>It only shows what is left under each set of terms. Costs nobody has confirmed are marked unknown, never counted as zero.</span></div></section>
       <p class="case-switch"><a id="case-switch-link" href="?case=food-001"></a></p>
       <details class="gloss" id="gloss"><summary id="gloss-title"></summary><dl id="gloss-list"></dl></details>
@@ -48,7 +55,6 @@
           <button type="button" class="preset-btn is-active" data-preset="rfp90">Baseline: paid 90 days after delivery</button>
           <button type="button" class="preset-btn" data-preset="staged">Propose 30 / 40 / 30 staged</button>
           <button type="button" class="preset-btn" data-preset="lc">Try L/C at sight</button>
-          <button type="button" class="preset-btn" data-preset="disc5">Buyer asks 5% off</button>
           <button type="button" class="preset-btn" data-preset="ddp">Seller absorbs 5% duty</button>
         </div>
         <p class="sailing-ext" id="sailing-ext"><span id="sailing-q"></span> <a id="sailing-link" href="https://paulstradecraft.com/prototype/before-sailing/?lang=en"></a></p>
@@ -259,12 +265,51 @@
           : S.unknownHeadline;
       }
 
+      // A read-only shock to the current quote, including its negotiated terms.
+      function renderOffer(cfg, base) {
+        const zh = lang === 'zh';
+        $('offer').hidden = false;
+        $('offer-title').textContent = zh ? '客戶要折 5%，你還敢答應嗎？' : 'Can you afford to give the buyer 5% off?';
+        $('offer-note').textContent = zh ? '示範試算 · 不改動下方報價與摘要' : 'DEMO · Your quote and summary stay unchanged';
+        $('undo-offer').textContent = zh ? '還原' : 'Reset';
+        const box = $('offer-result');
+        if (box.hidden) return;
+        const after = calculateLanded(cfg, { priceMult: 0.95 });
+        if (!base.known || !after.known || after.lcFeeUnknown) {
+          box.textContent = zh ? '先補齊下方報價與費用，再判斷能否折價。' : 'Complete the quote and fees below before deciding.';
+          return;
+        }
+        const unit = value => value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+        const gap = after.headroom;
+        const result = gap == null ? (zh ? '尚未設定底線' : 'No minimum set')
+          : gap === 0 ? (zh ? '剛好達到底線' : 'Exactly at the minimum')
+          : (gap < 0 ? (zh ? '低於底線 ' : 'Below minimum by ') : (zh ? '高於底線 ' : 'Above minimum by ')) + money(Math.abs(gap));
+        const next = gap == null ? (zh ? '先設定最低可接受金額。' : 'Set a minimum first.')
+          : gap < 0 ? (zh ? '先別答應。試談較小折幅，或要求更早付款後重算。' : 'Hold off. Counter with a smaller discount or earlier payment and recalculate.')
+          : (zh ? '仍守住底線。回覆前再確認成本與收款條件。' : 'The minimum holds. Check costs and payment terms before replying.');
+        box.innerHTML = `<div><span>${zh ? '單價' : 'Unit price'}</span><strong>${cfg.quantity.toLocaleString('en-US')} × ${activeCase.currency} ${unit(base.price)} → ${unit(after.price)}</strong></div>
+          <div><span>${zh ? '調整後邊際貢獻' : 'Adjusted contribution margin'}</span><strong>${money(base.net)} → ${money(after.net)}</strong></div>
+          <p>${zh ? '數量、成本與付款條件不變，整筆收入減少 ' : 'Same quantity, cost inputs and terms. Revenue falls by '}${money(base.revenue-after.revenue)}.</p>
+          <b>${result}${gap == null ? '' : ' (' + (zh ? '底線 ' : 'minimum ') + money(after.minimum) + ')'}</b>
+          <p>${next}</p>`;
+      }
+      for (const id of ['try-offer', 'undo-offer']) {
+        $(id).onclick = () => {
+          const show = id === 'try-offer';
+          $('try-offer').setAttribute('aria-expanded', String(show));
+          $('offer-result').hidden = $('undo-offer').hidden = !show;
+          if (!show) $('try-offer').focus();
+          render();
+        };
+      }
+
       function renderLanded(parsed) {
         const panel = $('landed');
         panel.hidden = !activeCase.landed;
         if (!activeCase.landed) { lastSummary = null; updateRealityStrip(parsed, null, null); return; }
         const cfg = landedConfig(parsed);
         const base = calculateLanded(cfg);
+        renderOffer(cfg, base);
         lastSummary = base.known ? { kind: 'landed', net: base.net, marginPct: base.marginPct, minimum: base.minimum, below: base.belowMinimum } : null;
         if (!base.known) {
           updateRealityStrip(parsed, base, null);
@@ -392,7 +437,6 @@
           : sell === baseSell && bearer === 'BUYER' && term === 'A' ? 'rfp90'
           : sell === baseSell && bearer === 'BUYER' && term === 'C' ? 'staged'
           : sell === baseSell && bearer === 'BUYER' && term === 'D' ? 'lc'
-          : Math.abs(sell - Number((baseSell * 0.95).toFixed(2))) < 0.01 && bearer === 'BUYER' && term === 'A' ? 'disc5'
           : sell === baseSell && bearer === 'SELLER' && term === 'A' ? 'ddp'
           : '';
         document.querySelectorAll('.preset-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.preset === activePreset));
@@ -402,7 +446,7 @@
           if (!activeCase.landed) return;
           const baseSell = activeCase.sellingPrice;
           const p = btn.dataset.preset;
-          $('selling').value = p === 'disc5' ? Number((baseSell * 0.95).toFixed(2)) : baseSell;
+          $('selling').value = baseSell;
           $('duty-bearer').value = p === 'ddp' ? 'SELLER' : 'BUYER';
           $('terms').value = p === 'staged' ? 'C' : p === 'lc' ? 'D' : 'A';
           render();
@@ -553,7 +597,7 @@
       const guide = setupGuide({ getLang: () => lang });
       setCaseContext(activeCase);
       applyLanguage();
-      guide.autoOpen();
+      if (!activeCase.landed) guide.autoOpen();
       if (restoreState()) render();
       syncPresetButtons();
     </script>
