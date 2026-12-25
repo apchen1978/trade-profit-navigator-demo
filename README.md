@@ -18,6 +18,10 @@ freight and deal costs, before payment terms and risk) and **adjusted contributi
 (調整後邊際貢獻: after funding cost, duty and fees). The minimum (底線) is compared with the
 adjusted figure. Neither is net profit (淨利): overhead and tax are not deducted.
 
+## The cut chart
+
+`profit-cut.js` draws one unit's price being cut down to the adjusted contribution margin, with the minimum as a line across it. It reads the results of `landed.js` and computes no profit of its own; `profit-cut.test.mjs` checks that the drawn cuts add up to the reported figure for every case and every payment term. It plays once when it comes into view, and stands still for reduced motion.
+
 ## Tests
 
 ```

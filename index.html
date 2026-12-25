@@ -4,9 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
-    <style>.workspace,.panel,.owner-strip{min-width:0}</style>
     <title>Trade Profit Navigator · Evidence-aware value capture</title>
-    <link rel="stylesheet" href="styles.css?v=5db7be843f28" />
+    <link rel="stylesheet" href="styles.css?v=b55016876382" />
   <script type="importmap">{
   "imports": {
     "./navigator.js": "./navigator.js?v=288e20f8360a",
@@ -14,9 +13,10 @@
     "./cases/gulf-hospitality-baseline.js": "./cases/gulf-hospitality-baseline.js?v=b62c212656aa",
     "./pack.js": "./pack.js?v=009484ab01e2",
     "./landed.js": "./landed.js?v=5133b0fc1c2e",
-    "./i18n.js": "./i18n.js?v=b8d3d775473c",
+    "./i18n.js": "./i18n.js?v=271a042d21b3",
     "./guide.js": "./guide.js?v=851fe0140308",
-    "./guide-copy.js": "./guide-copy.js?v=c1fcb9d64183"
+    "./guide-copy.js": "./guide-copy.js?v=c1fcb9d64183",
+    "./profit-cut.js": "./profit-cut.js?v=8604a2c232e0"
   }
 }</script>
 </head>
@@ -31,6 +31,8 @@
     </nav>
     <main class="shell">
       <header class="topbar"><div><span class="eyebrow">PAUL'S TRADECRAFT · PROTOTYPE</span><h1>Trade Profit Navigator</h1></div><span class="status">DEMO / LOCAL ONLY</span><button class="lang-switch" id="lang-switch" type="button"></button></header>
+      <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>The quote shows a 25% contribution margin—does it actually hold?</h2><p>Before committing, separate the contribution margin from what is left after the terms: test funding cost, import duty, and a buyer discount side by side.</p><button type="button" class="guide-reopen" id="guide-reopen"></button></div><div class="boundary"><strong>Not a promise of profit.</strong><span>It only shows what is left under each set of terms. Costs nobody has confirmed are marked unknown, never counted as zero.</span></div></section>
+      <div class="stage" id="stage">
       <section id="offer" class="panel" hidden aria-labelledby="offer-title">
         <span id="offer-note" class="eyebrow"></span>
         <h2 id="offer-title"></h2>
@@ -38,17 +40,12 @@
         <button type="button" id="undo-offer" hidden></button>
         <div id="offer-result" role="status" hidden></div>
       </section>
-      <section class="intro"><div><span class="eyebrow">ORDER MARGIN · CASH CALCULATOR</span><h2>The quote shows a 25% contribution margin—does it actually hold?</h2><p>Before committing, separate the contribution margin from what is left after the terms: test funding cost, import duty, and a buyer discount side by side.</p><button type="button" class="guide-reopen" id="guide-reopen"></button></div><div class="boundary"><strong>Not a promise of profit.</strong><span>It only shows what is left under each set of terms. Costs nobody has confirmed are marked unknown, never counted as zero.</span></div></section>
-      <p class="case-switch"><a id="case-switch-link" href="?case=food-001"></a></p>
-      <details class="gloss" id="gloss"><summary id="gloss-title"></summary><dl id="gloss-list"></dl></details>
       <section class="reality-strip panel" id="reality-strip" aria-label="Reality check" hidden>
         <p class="reality-case" id="reality-case"></p>
         <p class="reality-verdict" id="reality-verdict" role="status"></p>
-        <p class="reality-weakest" id="reality-weakest"><span id="reality-weakest-text"></span> <a href="#landed" id="reality-why"></a></p>
-        <div class="reality-bars" id="reality-bars" aria-hidden="true">
-          <div class="rbar rbar-paper"><i id="bar-paper"></i><span id="bar-paper-label"></span></div>
-          <div class="rbar rbar-net"><i id="bar-net"></i><b class="rbar-min" id="bar-min"></b><span id="bar-net-label"></span></div>
-          <div class="rbar-legend" id="bar-legend"></div>
+        <div class="cut">
+          <div class="cut-stage" id="cut" role="img"></div>
+          <button type="button" class="cut-again" id="cut-again"></button>
         </div>
         <div class="reality-compare">
           <div class="reality-card reality-paper">
@@ -62,15 +59,19 @@
             <p id="reality-net-sub">Click a real trade concession below to see the adjusted contribution margin and cash tied up move live.</p>
           </div>
         </div>
-        <div class="preset-bar" role="group" aria-label="Quick trade stress tests">
+        <p class="reality-weakest" id="reality-weakest"><span id="reality-weakest-text"></span> <a href="#landed" id="reality-why"></a></p>
+        <p class="sailing-ext" id="sailing-ext"><span id="sailing-q"></span> <a id="sailing-link" href="https://paulstradecraft.com/prototype/before-sailing/?lang=en"></a></p>
+      </section>
+      <div class="preset-bar" role="group" aria-label="Quick trade stress tests">
           <span class="preset-label">Test a trade reality:</span>
           <button type="button" class="preset-btn is-active" data-preset="rfp90">Baseline: paid 90 days after delivery</button>
           <button type="button" class="preset-btn" data-preset="staged">Propose 30 / 40 / 30 staged</button>
           <button type="button" class="preset-btn" data-preset="lc">Try L/C at sight</button>
           <button type="button" class="preset-btn" data-preset="ddp">Seller absorbs 5% duty</button>
         </div>
-        <p class="sailing-ext" id="sailing-ext"><span id="sailing-q"></span> <a id="sailing-link" href="https://paulstradecraft.com/prototype/before-sailing/?lang=en"></a></p>
-      </section>
+      </div>
+      <p class="case-switch"><a id="case-switch-link" href="?case=food-001"></a></p>
+      <details class="gloss" id="gloss"><summary id="gloss-title"></summary><dl id="gloss-list"></dl></details>
       <nav class="flow" aria-label="Decision flow"><span>01 Trade case</span><i>→</i><span>02 Value chain</span><i>→</i><span>03 Profit levers</span><i>→</i><span>04 Landed economics</span><i>→</i><span>05 Decision</span></nav>
       <section class="workspace">
         <article class="panel case-panel"><div class="panel-kicker">01 · TRADE CASE</div><h3 id="case-title">Running shoe</h3><span id="case-label" class="tag">DEMO USD BASELINE / NOT VERIFIED</span><dl class="facts"><div><dt>Market</dt><dd id="case-market">Southeast Asia → international retail</dd></div><div><dt>Quantity</dt><dd><input id="quantity" type="number" aria-label="Quantity" inputmode="decimal" value="1000" min="1" /> <span id="unit-label">pairs</span></dd></div><div><dt id="purchase-label">Purchase price</dt><dd><input id="purchase" type="number" aria-label="Purchase price or goods cost" inputmode="decimal" value="18" min="0" /> <span id="purchase-unit">USD / pair</span></dd></div><div><dt id="selling-label">Channel price</dt><dd><input id="selling" type="number" aria-label="Selling or reference price" inputmode="decimal" value="110" min="0" /> <span id="selling-unit">USD / pair</span></dd></div><div id="extra-cost-row" hidden><dt id="extra-cost-label">Known trade + project cost</dt><dd><input id="extra-cost" type="number" aria-label="Known trade and project cost" inputmode="decimal" min="0" step="0.1" /> <span id="extra-cost-unit"></span></dd></div><div><dt>MOQ</dt><dd><input id="moq" type="number" aria-label="Minimum order quantity" inputmode="decimal" value="1000" min="1" /> <span id="moq-unit">pairs</span></dd></div><div><dt>Payment</dt><dd><span id="payment-terms">30% deposit / balance before shipment</span><small id="payment-note" class="field-note">Context only · not included in v0.1 calculations</small></dd></div></dl><p id="case-notice" class="connected-note" role="status" hidden></p><p id="connected-note" class="connected-note" hidden></p><div class="unknown-box"><strong>Still unknown</strong><span id="unknown-list">Freight, duties, warehousing, returns and achievable channel price.</span></div></article>
@@ -108,7 +109,9 @@
       import { SHOCKS, calculateLanded, compareTerms, letterOfCreditCashNote, sensitivity } from './landed.js';
       import { ZH, LEVER_ZH, SENTENCES, makeTr } from './i18n.js';
       import { setupGuide } from './guide.js';
+      import { setupProfitCut } from './profit-cut.js';
       const $ = (id) => document.getElementById(id);
+      const profitCut = setupProfitCut($('cut'), $('cut-again'));
       const resolvedCase = resolveCase(window.location.search);
       const activeCase = resolvedCase.case;
       // Chinese by default, like the other demos; ?lang=en opens English.
@@ -228,7 +231,7 @@
       function updateRealityStrip(parsed, base, terms) {
         const strip = $('reality-strip');
         if (!strip) return;
-        strip.hidden = !activeCase.landed;
+        strip.hidden = $('stage').hidden = !activeCase.landed;
         if (!activeCase.landed) return;
         const unit = tr(activeCase.unit);
         const rawMargin = (!hasExtraCost() || Number.isFinite(parsed.extraCost)) && Number.isFinite(parsed.selling) && Number.isFinite(parsed.purchase) && Number.isFinite(parsed.quantity)
@@ -250,9 +253,7 @@
         }
         const netCard = $('reality-net-card');
         const verdictEl = $('reality-verdict'); if (verdictEl) verdictEl.textContent = '';
-        $('reality-bars').hidden = !base?.known;
         if (!base?.known) {
-          for (const id of ['bar-paper-label','bar-net-label','bar-legend']) $(id).textContent = '';
           verdictEl.textContent = base?.reason || S.unknownHeadline;
           verdictEl.classList.remove('is-breach');
           $('reality-net-main').textContent = S.unknownShort;
@@ -264,17 +265,6 @@
         const breach = base.belowMinimum === true;
         netCard?.classList.toggle('is-breach', breach);
         netCard?.classList.toggle('is-ok', base.belowMinimum === false);
-        if (Number.isFinite(rawMargin) && Number.isFinite(base.net)) {
-          const top = Math.max(rawMargin, base.net, base.minimum ?? 0) || 1;
-          $('bar-paper').style.width = (rawMargin / top * 100).toFixed(1) + '%';
-          $('bar-net').style.width = (Math.max(0, base.net) / top * 100).toFixed(1) + '%';
-          const minEl = $('bar-min');
-          if (base.minimum !== null && base.minimum !== undefined) { minEl.hidden = false; minEl.style.left = (base.minimum / top * 100).toFixed(1) + '%'; } else { minEl.hidden = true; }
-          $('bar-paper-label').textContent = S.barPaper(money(rawMargin));
-          $('bar-net-label').textContent = S.barNet(money(base.net));
-          $('bar-legend').textContent = base.minimum === null || base.minimum === undefined ? '' : S.barMin(money(base.minimum));
-          $('reality-net-card')?.classList.add('has-bars');
-        }
         if (verdictEl && base.minimum !== null && base.minimum !== undefined) {
           verdictEl.textContent = base.headroom === 0 ? atMinimum() : breach ? S.verdictBreach(money(-base.headroom)) : S.verdictOk(money(base.headroom));
           if (parsed.quantity < parsed.moq) verdictEl.textContent += ' ' + S.moqCheck;
@@ -294,8 +284,9 @@
         $('offer-note').textContent = zh ? '示範試算 · 不改動下方報價與摘要' : 'DEMO · Your quote and summary stay unchanged';
         $('undo-offer').textContent = zh ? '還原' : 'Reset';
         const box = $('offer-result');
-        if (box.hidden) return;
         const after = calculateLanded(cfg, { priceMult: 0.95 });
+        profitCut.update(base, box.hidden || !after.known ? null : after, { lang, money, unitMoney: money2 });
+        if (box.hidden) return;
         if (!base.known || !after.known) {
           box.textContent = base.reason || S.unknownHeadline;
           return;
@@ -312,7 +303,7 @@
         box.innerHTML = `<div><span>${zh ? '單價' : 'Unit price'}</span><strong>${cfg.quantity.toLocaleString('en-US')} × ${activeCase.currency} ${unit(base.price)} → ${unit(after.price)}</strong></div>
           <div><span>${zh ? '調整後邊際貢獻' : 'Adjusted contribution margin'}</span><strong>${money(base.net)} → ${money(after.net)}</strong></div>
           <p>${zh ? '數量、成本與付款條件不變，整筆收入減少 ' : 'Same quantity, cost inputs and terms. Revenue falls by '}${money(base.revenue-after.revenue)}.</p>
-          <b>${result}${gap == null ? '' : ' (' + (zh ? '底線 ' : 'minimum ') + money(after.minimum) + ')'}</b>
+          <b class="${gap == null || gap < 0 ? '' : 'is-ok'}">${result}${gap == null ? '' : ' (' + (zh ? '底線 ' : 'minimum ') + money(after.minimum) + ')'}</b>
           <p>${next}</p>`;
       }
       for (const id of ['try-offer', 'undo-offer']) {
@@ -321,8 +312,23 @@
           $('try-offer').setAttribute('aria-expanded', String(show));
           $('offer-result').hidden = $('undo-offer').hidden = !show;
           if (!show) $('try-offer').focus();
+          profitCut.now();
+          // On a phone the chart is further down: bring it into view, then let the price drop.
+          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, far = show && innerWidth <= 1020;
+          if (far) profitCut.later(600);
           render();
+          if (far) $('reality-strip').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
         };
+      }
+
+      // While the 5% question is open, the headline over the chart answers that question too.
+      function headlineOffer(cfg) {
+        if ($('offer-result').hidden) return;
+        const after = calculateLanded(cfg, { priceMult: 0.95 });
+        if (!after.known || after.headroom === null) return;
+        const low = after.headroom < 0, gap = money(Math.abs(after.headroom)), el = $('reality-verdict');
+        el.textContent = after.headroom === 0 ? atMinimum() : lang === 'zh' ? (low ? `折 5% 之後，跌破底線 ${gap}。` : `折 5% 之後，還高於底線 ${gap}。`) : low ? `After 5% off, it falls ${gap} below your minimum.` : `After 5% off, it stays ${gap} above your minimum.`;
+        el.classList.toggle('is-breach', low);
       }
 
       function renderLanded(parsed) {
@@ -347,6 +353,7 @@
         const sens = sensitivity(cfg);
         const terms = compareTerms(cfg);
         updateRealityStrip(parsed, base, terms);
+        headlineOffer(cfg);
         const min = base.minimum;
         const stop = lang === 'zh' ? '。' : '.';
         $('landed-headline').innerHTML = S.keeps(esc(money(base.net)), base.marginPct.toFixed(1))
@@ -465,7 +472,7 @@
           : sell === baseSell && bearer === 'BUYER' && term === 'D' ? 'lc'
           : sell === baseSell && bearer === 'SELLER' && term === 'A' ? 'ddp'
           : '';
-        document.querySelectorAll('.preset-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.preset === activePreset));
+        document.querySelectorAll('.preset-btn').forEach((btn) => { btn.classList.toggle('is-active', btn.dataset.preset === activePreset); btn.setAttribute('aria-pressed', String(btn.dataset.preset === activePreset)); });
       }
       document.querySelectorAll('.preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -475,6 +482,7 @@
           $('selling').value = baseSell;
           $('duty-bearer').value = p === 'ddp' ? 'SELLER' : 'BUYER';
           $('terms').value = p === 'staged' ? 'C' : p === 'lc' ? 'D' : 'A';
+          profitCut.now();
           render();
           writeState();
           syncPresetButtons();
@@ -611,7 +619,7 @@
         $('lang-switch').setAttribute('aria-label', lang === 'zh' ? '切換語言' : 'Switch language');
         translateStatic();
         guide.render(lang);
-        if (resolvedCase.case.id === 'FOOD-001') $('reality-strip').querySelector('[data-preset="rfp90"]').textContent = S.baselineSmall;
+        if (resolvedCase.case.id === 'FOOD-001') document.querySelector('[data-preset="rfp90"]').textContent = S.baselineSmall;
         fillLandedFields();
         setCaseContext(activeCase, false);
         render();
