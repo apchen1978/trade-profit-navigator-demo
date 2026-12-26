@@ -47,6 +47,8 @@ h1{font-size:19px;line-height:1.35}
 .stage{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-areas:"offer sheet" "terms sheet";grid-template-rows:auto 1fr;gap:16px}
 #offer,.preset-bar{padding:22px;border:1px solid var(--night-line);border-radius:16px;background:var(--night-2)}
 #offer{grid-area:offer}
+.shell > #offer{margin-top:20px;scroll-margin-top:12px}
+#quote-context{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:20px}
 .preset-bar{grid-area:terms}
 .reality-strip{grid-area:sheet}
 #offer.panel{color:var(--cream)}
