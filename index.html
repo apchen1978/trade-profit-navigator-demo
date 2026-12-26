@@ -6,13 +6,16 @@
     <link rel="icon" href="data:," />
     <title>Trade Profit Navigator · Evidence-aware value capture</title>
     <link rel="stylesheet" href="styles.css?v=f1c098b90a87" />
+    <link rel="stylesheet" href="review.css?v=92a3af2f4a23" />
   <script type="importmap">{
   "imports": {
+    "./review-ui.js": "./review-ui.js?v=584d3bee51bf",
+    "./review.js": "./review.js?v=7a6b6f07d651",
+    "./landed.js": "./landed.js?v=5133b0fc1c2e",
+    "./pack.js": "./pack.js?v=009484ab01e2",
     "./navigator.js": "./navigator.js?v=288e20f8360a",
     "./cases.js": "./cases.js?v=bcdba6df73c7",
     "./cases/gulf-hospitality-baseline.js": "./cases/gulf-hospitality-baseline.js?v=b62c212656aa",
-    "./pack.js": "./pack.js?v=009484ab01e2",
-    "./landed.js": "./landed.js?v=5133b0fc1c2e",
     "./i18n.js": "./i18n.js?v=271a042d21b3",
     "./guide.js": "./guide.js?v=851fe0140308",
     "./guide-copy.js": "./guide-copy.js?v=c1fcb9d64183",
@@ -39,6 +42,8 @@
         <button type="button" id="try-offer" data-preset="disc5" aria-controls="offer-result" aria-expanded="false">Buyer asks 5% off</button>
         <button type="button" id="undo-offer" hidden></button>
         <div id="offer-result" role="status" hidden></div>
+        <button type="button" id="review-open" hidden aria-haspopup="dialog"></button>
+        <div id="review-note" hidden></div>
       </section>
       <section class="reality-strip panel" id="reality-strip" aria-label="Reality check" hidden>
         <p class="reality-case" id="reality-case"></p>
@@ -105,7 +110,9 @@
       </aside>
       <footer>Trade Profit Navigator v0.1 · Demo teaching case · Not real customer data · No closing probability · Decisions stay with people.</footer>
     </main>
+    <dialog id="settlement" aria-labelledby="review-heading"></dialog>
     <script type="module">
+      import { showReview } from './review-ui.js';
       import { calculateCase, calculateLevers, formatMoney, parseInput, resolveCase } from './navigator.js';
       import { SHOCKS, calculateLanded, compareTerms, letterOfCreditCashNote, sensitivity } from './landed.js';
       import { ZH, LEVER_ZH, SENTENCES, makeTr } from './i18n.js';
@@ -351,6 +358,7 @@
           base.reason = base.lcFeeUnknown ? S.lcEnter : hasExtraCost() && parsed.extraCost === null ? missingCost() : S.unknownHeadline;
         }
         renderOffer(cfg, base, parsed);
+        showReview(cfg, base, parsed, lang, activeCase.id);
         lastSummary = base.known ? { kind: 'landed', net: base.net, marginPct: base.marginPct, minimum: base.minimum, gap: base.headroom, below: base.belowMinimum, exact: base.headroom === 0, belowMOQ: parsed.quantity < parsed.moq } : {kind: 'pending', reason: base.reason};
         if (!base.known) {
           updateRealityStrip(parsed, base, null);
