@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Trade Profit Navigator · Evidence-aware value capture</title>
-    <link rel="stylesheet" href="styles.css?v=b55016876382" />
+    <link rel="stylesheet" href="styles.css?v=f1c098b90a87" />
   <script type="importmap">{
   "imports": {
     "./navigator.js": "./navigator.js?v=288e20f8360a",
@@ -47,6 +47,7 @@
           <div class="cut-stage" id="cut" role="img"></div>
           <button type="button" class="cut-again" id="cut-again"></button>
         </div>
+        <h3 id="quote-context" hidden></h3>
         <div class="reality-compare">
           <div class="reality-card reality-paper">
             <span class="eyebrow">CONTRIBUTION MARGIN</span>
@@ -231,7 +232,7 @@
       function updateRealityStrip(parsed, base, terms) {
         const strip = $('reality-strip');
         if (!strip) return;
-        strip.hidden = $('stage').hidden = !activeCase.landed;
+        strip.hidden = $('stage').hidden = $('offer').hidden = !activeCase.landed;
         if (!activeCase.landed) return;
         const unit = tr(activeCase.unit);
         const rawMargin = (!hasExtraCost() || Number.isFinite(parsed.extraCost)) && Number.isFinite(parsed.selling) && Number.isFinite(parsed.purchase) && Number.isFinite(parsed.quantity)
@@ -276,14 +277,24 @@
           : S.unknownHeadline;
       }
 
+      // Keep the mobile reading and keyboard order in sync with the first action.
+      const compactOffer = matchMedia('(max-width: 1020px)');
+      function positionOffer() {
+        if (compactOffer.matches) document.querySelector('.intro').before($('offer'));
+        else $('stage').prepend($('offer'));
+      }
+      positionOffer();
+      compactOffer.addEventListener('change', positionOffer);
+
       // A read-only shock to the current quote, including its negotiated terms.
       function renderOffer(cfg, base, parsed) {
         const zh = lang === 'zh';
-        $('offer').hidden = false;
-        $('offer-title').textContent = zh ? '客戶要折 5%，你還敢答應嗎？' : 'Can you afford to give the buyer 5% off?';
-        $('offer-note').textContent = zh ? '示範試算 · 不改動下方報價與摘要' : 'DEMO · Your quote and summary stay unchanged';
-        $('undo-offer').textContent = zh ? '還原' : 'Reset';
         const box = $('offer-result');
+        $('offer-title').textContent = zh ? '客戶要折 5%，你還敢答應嗎？' : 'Can you afford to give the buyer 5% off?';
+        $('offer-note').textContent = tr(activeCase.product) + (zh ? ' · 示範試算，原報價未改' : ' · Simulation, original quote unchanged');
+        $('undo-offer').textContent = zh ? '還原' : 'Reset';
+        $('quote-context').hidden = box.hidden;
+        $('quote-context').textContent = zh ? '原報價摘要（折價前）' : 'Original quote before the discount';
         const after = calculateLanded(cfg, { priceMult: 0.95 });
         profitCut.update(base, box.hidden || !after.known ? null : after, { lang, money, unitMoney: money2 });
         if (box.hidden) return;
@@ -300,7 +311,7 @@
           : gap == null ? (zh ? '先設定最低可接受金額。' : 'Set a minimum first.')
           : gap < 0 ? (zh ? '先別答應。試談較小折幅，或要求更早付款後重算。' : 'Hold off. Counter with a smaller discount or earlier payment and recalculate.')
           : (zh ? '仍守住底線。回覆前再確認成本與收款條件。' : 'The minimum holds. Check costs and payment terms before replying.');
-        box.innerHTML = `<div><span>${zh ? '單價' : 'Unit price'}</span><strong>${cfg.quantity.toLocaleString('en-US')} × ${activeCase.currency} ${unit(base.price)} → ${unit(after.price)}</strong></div>
+        box.innerHTML = `<div><span>${zh ? '單價 · 原報價 → 折 5% 後' : 'Unit price · Original → 5% off'}</span><strong>${cfg.quantity.toLocaleString('en-US')} × ${activeCase.currency} ${unit(base.price)} → ${unit(after.price)}</strong></div>
           <div><span>${zh ? '調整後邊際貢獻' : 'Adjusted contribution margin'}</span><strong>${money(base.net)} → ${money(after.net)}</strong></div>
           <p>${zh ? '數量、成本與付款條件不變，整筆收入減少 ' : 'Same quantity, cost inputs and terms. Revenue falls by '}${money(base.revenue-after.revenue)}.</p>
           <b class="${gap == null || gap < 0 ? '' : 'is-ok'}">${result}${gap == null ? '' : ' (' + (zh ? '底線 ' : 'minimum ') + money(after.minimum) + ')'}</b>
@@ -313,11 +324,10 @@
           $('offer-result').hidden = $('undo-offer').hidden = !show;
           if (!show) $('try-offer').focus();
           profitCut.now();
-          // On a phone the chart is further down: bring it into view, then let the price drop.
-          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, far = show && innerWidth <= 1020;
-          if (far) profitCut.later(600);
           render();
-          if (far) $('reality-strip').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+          if (show || compactOffer.matches) {
+            $('offer').scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
         };
       }
 
